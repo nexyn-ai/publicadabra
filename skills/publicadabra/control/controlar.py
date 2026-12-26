@@ -13,6 +13,525 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 
+# El idioma de los mensajes. Se edita solo el archivo de skills/publicadabra/: la copia de
+# skills/publicadabra-en/ la arma tools/build.sh, y cambia nada más que esta línea.
+IDIOMA = 'es'
+# Los mensajes se escriben en castellano, adentro de T(). Acá va cada uno en los demás idiomas.
+MENSAJES = {'en': {
+    'Usá una fecha como 24-dic-2026':
+        'Use a date like 24-dic-2026',
+    'No existe la carpeta {}.':
+        "The folder {} doesn't exist.",
+    'No hay carpeta {}.':
+        "There's no folder {}.",
+    'No se puede leer {}: no es una carpeta.':
+        "Can't read {}: it isn't a folder.",
+    'No hay archivos en {}.':
+        'There are no files in {}.',
+    'No se puede leer {}/{}: {}.':
+        "Can't read {}/{}: {}.",
+    'UTF-8 inválido':
+        'invalid UTF-8',
+    '{}:{}: este bloque de código no se cierra; lo que sigue no se puede leer.':
+        "{}:{}: this code block isn't closed; what follows can't be read.",
+    '{}:{}: encabezado de reglas incorrecto; se esperan las 13 columnas en orden.':
+        '{}:{}: wrong rule header; the 13 columns are expected in order.',
+    '{}:{}: la fila tiene {} columnas; se esperan 13.':
+        '{}:{}: the row has {} columns; 13 are expected.',
+    '{}:{}: {}: la fila quedó fuera de la tabla de reglas.':
+        '{}:{}: {}: the row is outside the rule table.',
+    'Faltan tablas necesarias en las plantillas':
+        'Tables the program needs are missing from the templates',
+    'un número con punto decimal opcional y < opcional':
+        'a number with an optional decimal point and an optional <',
+    'un límite menor que un número mayor que cero':
+        'a less-than limit with a number above zero',
+    'elementos entre acentos graves, separados por coma':
+        'items between backticks, separated by commas',
+    'una clase de texto prohibido conocida':
+        'a known class of prohibited text',
+    'formatos en minúsculas entre acentos graves':
+        'lowercase formats between backticks',
+    'una lista entre acentos graves, pide y un dato conocido de la ficha':
+        'a list between backticks, pide, and a known sheet fact',
+    'un formato conocido o digitos: seguido de largos positivos separados por coma':
+        'a known format, or digitos: followed by positive lengths separated by commas',
+    'dos números positivos separados por {}':
+        'two positive numbers separated by {}',
+    'archivo:, campo: o pantalla: seguido de lo que se avisa':
+        'archivo:, campo:, or pantalla: followed by what is disclosed',
+    'falta o contiene y una lista; salvo puede nombrar un dato conocido de la ficha':
+        'falta, or contiene and a list; salvo can name a known sheet fact',
+    'una frase corta':
+        'a short phrase',
+    'Las claves de la ficha no coinciden con el programa. En la plantilla solamente: {}; en el programa solamente: {}.':
+        "The sheet's keys don't match the program. Only in the template: {}; only in the program: {}.",
+    'ninguna':
+        'none',
+    '{}:{}: {}: {}: {}; se esperaba {}.':
+        '{}:{}: {}: {}: {}; expected {}.',
+    '(sin id)':
+        '(no id)',
+    'un archivo con prefijo en la tabla':
+        'a file with a prefix in the table',
+    'países conocidos separados por coma':
+        'known countries separated by commas',
+    'claves de canales sin tildes ni espacios, o no_tiene':
+        'channel keys without accents or spaces, or no_tiene',
+    'valor inválido o ausente':
+        'invalid or missing value',
+    'está vacío':
+        'is empty',
+    'un valor':
+        'a value',
+    'prefijo o número incorrecto':
+        'wrong prefix or number',
+    '{}- y dos cifras o más':
+        '{}- and two or more digits',
+    'un prefijo de la tabla':
+        'a prefix from the table',
+    'está repetido':
+        'is repeated',
+    'un id único':
+        'a unique id',
+    'clave desconocida':
+        'unknown key',
+    'un dato de la ficha':
+        'a sheet fact',
+    'un campo de la publicación o de la página':
+        'a listing or platform field',
+    'tipo desconocido':
+        'unknown type',
+    'un tipo de la lista cerrada':
+        'a type from the closed list',
+    'formato incorrecto':
+        'wrong format',
+    'no coincide con el nivel':
+        "doesn't match the level",
+    'países incorrectos':
+        'wrong countries',
+    'todos o países conocidos separados por coma':
+        'todos, or known countries separated by commas',
+    'alcance incorrecto':
+        'wrong scope',
+    'un alcance conocido y condiciones unidas con +':
+        'a known scope and conditions joined with +',
+    'nivel desconocido':
+        'unknown level',
+    'un nivel de la lista cerrada':
+        'a level from the closed list',
+    'rótulo desconocido':
+        'unknown label',
+    'un rótulo de la lista cerrada':
+        'a label from the closed list',
+    'exigencia desconocida':
+        'unknown requirement level',
+    'obligatoria, recomendada o no_corresponde':
+        'obligatoria, recomendada, or no_corresponde',
+    'fuente incorrecta':
+        'wrong source',
+    'un solo link https o no_hay cuando corresponda':
+        'a single https link, or no_hay when it applies',
+    'no corresponde al nivel':
+        "doesn't fit the level",
+    'no corresponde al nivel y tipo':
+        "doesn't fit the level and type",
+    'falta el link para este nivel':
+        'the link for this level is missing',
+    'un link https':
+        'an https link',
+    'la fecha es futura':
+        'the date is in the future',
+    'una fecha hasta mañana':
+        'a date no later than tomorrow',
+    'fecha incorrecta':
+        'wrong date',
+    'una fecha existente como 24-dic-2026':
+        'a date that exists, like 24-dic-2026',
+    'rango imposible con {}':
+        'impossible range with {}',
+    'un máximo compatible con el mínimo':
+        'a maximum compatible with the minimum',
+    'No se pudieron leer las plantillas: {}.':
+        "The templates couldn't be read: {}.",
+    'Reglas por archivo:':
+        'Rules by file:',
+    'Reglas por nivel:':
+        'Rules by level:',
+    'Total: {} reglas; {} fallas.':
+        'Total: {} rules; {} failures.',
+    'caracteres':
+        'characters',
+    'palabras':
+        'words',
+    'Sacá':
+        'Remove',
+    'Agregá':
+        'Add',
+    'tiene {} {} y tiene que tener menos de {}. {} {}.':
+        'has {} {} and must have fewer than {}. {} {}.',
+    'tiene {} {} y el {} es {}. {} {}.':
+        'has {} {} and the {} is {}. {} {}.',
+    'máximo':
+        'maximum',
+    'mínimo':
+        'minimum',
+    'un link':
+        'a link',
+    'un teléfono':
+        'a phone number',
+    'un mail':
+        'an email address',
+    'código HTML':
+        'HTML code',
+    'un emoji':
+        'an emoji',
+    'todo en mayúsculas':
+        'all in capital letters',
+    'la misma palabra {} veces o más: {}':
+        'the same word {} times or more: {}',
+    'contiene {}. Sacalo o cambialo.':
+        'contains {}. Take it out or change it.',
+    'el valor no está entre los permitidos: {}. Elegí uno de la lista.':
+        "the value isn't among the accepted ones: {}. Choose one from the list.",
+    'un número solo, como 15.5':
+        'just a number, like 15.5',
+    'un número entero, como 15':
+        'a whole number, like 15',
+    'un número solo, en kilos, como 0.35':
+        'just a number, in kilos, like 0.35',
+    'un número entero, en gramos, como 350':
+        'a whole number, in grams, like 350',
+    'un número solo, en centímetros, como 15.5':
+        'just a number, in centimeters, like 15.5',
+    'un número entero, en centímetros, como 15':
+        'a whole number, in centimeters, like 15',
+    'un número y la moneda, como 15000 ARS':
+        'a number and the currency, like 15000 ARS',
+    'un texto sin tildes ni espacios, como producto123':
+        'a text without accents or spaces, like producto123',
+    'un código de {} cifras, como {}':
+        'a code of {} digits, like {}',
+    ' o ':
+        ' or ',
+    ', con tres números separados por x, como 5 x 8 x 15':
+        ', with three numbers separated by x, like 5 x 8 x 15',
+    'tiene que ser {}. Corregilo.':
+        'must be {}. Correct it.',
+    'archivo cortado':
+        'file cut off',
+    'archivo TIFF inválido':
+        'invalid TIFF file',
+    'archivo JPG inválido':
+        'invalid JPG file',
+    'archivo JPG cortado o sin medidas':
+        'JPG file cut off or without dimensions',
+    'archivo PNG cortado':
+        'PNG file cut off',
+    'archivo GIF cortado':
+        'GIF file cut off',
+    'archivo WebP cortado':
+        'WebP file cut off',
+    'archivo WebP no reconocido':
+        'unrecognized WebP file',
+    'archivo BMP cortado':
+        'BMP file cut off',
+    'archivo BMP no reconocido':
+        'unrecognized BMP file',
+    'formato de imagen no reconocido':
+        'unrecognized image format',
+    'la imagen no tiene medidas válidas':
+        'the image has no valid dimensions',
+    'No se pudo medir toda la foto. Completá la línea medida o pasá la carpeta de fotos.':
+        "The photo couldn't be fully measured. Fill in the medida line or give the photo folder.",
+    'el archivo está fuera de la carpeta de fotos':
+        'the file is outside the photo folder',
+    'El formato real es {}, pero el nombre termina en {}. Corregí el nombre.':
+        'The real format is {}, but the name ends in {}. Correct the name.',
+    'sin extensión':
+        'no extension',
+    'La línea medida no coincide con el archivo en: {}. Vale el archivo.':
+        "The medida line doesn't match the file in: {}. The file counts.",
+    'No se pudo medir el ancho y el alto de esta foto.':
+        "This photo's width and height couldn't be measured.",
+    'No se pudo leer o medir la foto: {}. Revisá el archivo.':
+        "The photo couldn't be read or measured: {}. Check the file.",
+    'El formato es {} y los aceptados son {}. Cambiá el archivo.':
+        'The format is {} and the accepted ones are {}. Change the file.',
+    'Pesa {} MB y el máximo es {} MB. Reducí el archivo.':
+        "It's {} MB and the maximum is {} MB. Make the file smaller.",
+    'Mide {}x{} píxeles y el {} es {}. Cambiá la imagen.':
+        'It measures {}x{} pixels and the {} is {}. Change the image.',
+    'Mide {}x{} píxeles y la proporción pedida es {}. Ajustá la imagen.':
+        'It measures {}x{} pixels and the requested aspect ratio is {}. Adjust the image.',
+    'megapíxeles':
+        'megapixels',
+    'píxeles en el lado largo':
+        'pixels on the long side',
+    'píxeles en el lado corto':
+        'pixels on the short side',
+    'Tiene {} {} y el {} es {}. Cambiá la imagen.':
+        'It has {} {} and the {} is {}. Change the image.',
+    'La ficha trae un código y acá dice no_tiene. Poné el de la ficha.':
+        'The sheet has a code and here it says no_tiene. Use the one in the sheet.',
+    'El código no coincide con la ficha. Usá el de la ficha.':
+        "The code doesn't match the sheet. Use the one in the sheet.",
+    'No se puede comprobar la última cifra con este largo. Mirá la regla de dígitos de la página.':
+        "The last digit can't be verified with this length. Look at the platform's rule on digits.",
+    'La última cifra del código no cierra. Revisá el código.':
+        "The code's last digit doesn't add up. Check the code.",
+    'dice «{}». Entra en la edad de la ficha ({}), pero ese rango no está anotado. Confirmalo con la persona.':
+        "says «{}». It fits within the sheet's age ({}), but that range isn't noted. Confirm it with the person.",
+    'dice «{}» y contradice la edad de la ficha ({}). Corregilo.':
+        "says «{}» and contradicts the sheet's age ({}). Correct it.",
+    'de {} a {}':
+        'from {} to {}',
+    'No coincide con la ficha. Revisá el dato.':
+        "It doesn't match the sheet. Check the fact.",
+    'dice {0}-{1}, y en los códigos de la ficha {0} va con {2}. Corregilo. Si es una medida, sumá la unidad.':
+        "says {0}-{1}, and in the sheet's codes {0} goes with {2}. Correct it. If it's a measurement, add the unit.",
+    'dice {} sin la unidad, y en la ficha está con unidad. Escribila.':
+        'says {} without the unit, and the sheet has it with a unit. Write it.',
+    'dice {} y ese dato no está en la ficha. Corregilo o completá la ficha.':
+        "says {} and that fact isn't in the sheet. Correct it or fill in the sheet.",
+    '{} no figura en la ficha. Sacalo o completá la ficha.':
+        "{} isn't in the sheet. Take it out or fill in the sheet.",
+    '{} no figura como material en la ficha. Revisalo.':
+        "{} isn't listed as a material in the sheet. Check it.",
+    'Aparece «{}», que está en no_decir. Revisalo.':
+        "«{}» appears, and it's in no_decir. Check it.",
+    'El código propio está vacío o repetido. Usá uno distinto por variante.':
+        "This variant's codigo_propio is empty or repeated. Use a different one for each variant.",
+    'Esta variante no figura en la ficha. Revisala.':
+        "This variant isn't in the sheet. Check it.",
+    'codigo_fabricante no es el de esta variante en la ficha. Corregilo o, si tiene uno propio, anotalo en la columna cambia.':
+        "codigo_fabricante isn't the one for this variant in the sheet. Correct it or, if it has its own, note it in the cambia column.",
+    '{} no coincide con la ficha. Revisalo.':
+        "{} doesn't match the sheet. Check it.",
+    'Esta variante de la ficha no figura en la publicación. Revisala.':
+        "This variant from the sheet isn't in the listing. Check it.",
+    'La fila «{}» de la tabla que empieza con «{}» tiene {} celdas y tienen que ser {}. Si el texto lleva una barra vertical, va con una barra invertida adelante.':
+        'The row «{}» of the table that starts with «{}» has {} cells and there must be {}. If the text has a vertical bar, put a backslash in front of it.',
+    'Tiene que haber una sola publicación con su cabecera.':
+        'There must be a single listing with its header.',
+    'Falta la cabecera o le faltan datos: {}.':
+        'The header is missing or incomplete: {}.',
+    'El campo {} aparece en dos bloques.':
+        'The field {} appears in two blocks.',
+    'En la ficha tiene que haber un solo «# datos_del_negocio» (hay {}) y un solo «# ficha {}» (hay {}).':
+        'The sheet must have a single «# datos_del_negocio» (there are {}) and a single «# ficha {}» (there are {}).',
+    'El dato {} está repetido en la ficha.':
+        'The fact {} is repeated in the sheet.',
+    'Falta la tabla de datos de la ficha.':
+        "The sheet's fact table is missing.",
+    'no, o si: y cuál es':
+        'no, or si: and which one it is',
+    'uno de los que nombra ficha_producto.md':
+        'one of the ones ficha_producto.md names',
+    'dice «{}» y tiene que ser {}. Se toma como FALTA.':
+        "says «{}» and must be {}. It's treated as FALTA.",
+    'dice propia, pero el diseño es de {}. Anotá el nombre de la licencia del modelo.':
+        "says propia, but the design belongs to {}. Note the name of the model's license.",
+    'dice propia, pero el diseño es de {} y no hay un permiso suyo por escrito. Así no se puede vender. Anotá la licencia del modelo, o el permiso en permiso_del_autor.':
+        "says propia, but the design belongs to {} and there's no written permission from them. It can't be sold like this. Note the model's license, or the permission in permiso_del_autor.",
+    'dice «{}», y eso no deja claro que la pieza se pueda vender. Hace falta un permiso del autor por escrito, en permiso_del_autor. Si la licencia sí deja vender, anotá: uso comercial permitido, y el nombre. Si el diseño es de la persona, va propia.':
+        "says «{}», and that doesn't make clear that the piece can be sold. Written permission from the author is needed, in permiso_del_autor. If the license does allow selling, write: uso comercial permitido, and the name. If the design is the person's, write propia.",
+    ' Vale solo para: {}. Si no es tu caso, no la mires.':
+        " It applies only to: {}. If that isn't your case, skip it.",
+    ' No pudimos confirmar en la página oficial: {}.':
+        " We couldn't confirm on the official page: {}.",
+    ' En {}: {}.':
+        ' On {}: {}.',
+    ' Te toca por la categoría: {}.':
+        ' It applies to you because of the category: {}.',
+    ' El límite cambia con la categoría.':
+        ' The limit changes with the category.',
+    ' Todavía no rige: empieza el {}.':
+        " It isn't in force yet: it starts on {}.",
+    ' Esa lectura tiene {} días.':
+        ' That reading is {} days old.',
+    ' Leída en la página oficial el {}: {}':
+        ' Read on the official page on {}: {}',
+    ' Esto lo dice otro sitio, no la página: {}':
+        ' This comes from another site, not from the platform: {}',
+    ' No lo pudimos confirmar en la página oficial. Si tu pantalla muestra otro, vale el de tu pantalla. {}':
+        " We couldn't confirm this on the official page. If your screen shows something different, go by your screen. {}",
+    ' Es criterio nuestro para todas las páginas; puede que la tuya también lo pida.':
+        ' This is our own advice for every platform; yours may require it too.',
+    ' La página no lo pide; lo recomendamos nosotros.':
+        " The platform doesn't require it; it's our recommendation.",
+    ' (sin confirmar)':
+        ' (unconfirmed)',
+    ' (lo dice otro sitio)':
+        ' (another site says so)',
+    ' (consejo nuestro)':
+        ' (our recommendation)',
+    ' (criterio nuestro para todas las páginas)':
+        ' (our own advice for every platform)',
+    'viñetas':
+        'bullets',
+    'textos alternativos':
+        'alt texts',
+    'variantes':
+        'variants',
+    'características':
+        'characteristics',
+    'etiquetas':
+        'tags',
+    'fotos secundarias':
+        'secondary photos',
+    'la publicación no trae {}. Si las ponés, van {} o más.':
+        'the listing has no {}. If you add them, there must be {} or more.',
+    'Sumá':
+        'Add',
+    'tiene que haber menos de {}':
+        'there must be fewer than {}',
+    'el {} es {}':
+        'the {} is {}',
+    'hay {} y {}. {} {}.':
+        'there are {} and {}. {} {}.',
+    'La frase {} está negada. Revisá el sentido.':
+        'The phrase {} is negated. Check the meaning.',
+    'La frase {} no tiene respaldo en {}. Sacala o sumá la prueba.':
+        'The phrase {} has no backing in {}. Take it out or add the proof.',
+    'La marca de IA está, pero no en el lugar habitual: puede estar solo en el certificado C2PA. No sabemos si alcanza. Está en fotos/pedidos_de_imagen.md, punto 8.':
+        "The AI tag is there, but not in the usual place: it may be only in the C2PA certificate. We don't know whether that's enough. It's in fotos/pedidos_de_imagen.md, section 8.",
+    'No se pudo abrir el archivo para mirar si trae el aviso de IA.':
+        "The file couldn't be opened to check whether it has the AI disclosure.",
+    'No se abrió el archivo de la foto. Mirá si adentro trae el aviso de IA: {}.':
+        "The photo file wasn't opened. Check whether it has the AI disclosure inside: {}.",
+    'en el archivo de la foto':
+        'in the photo file',
+    'en la línea aviso_ia y en el archivo de la foto':
+        'in the aviso_ia line and in the photo file',
+    'en el campo {}':
+        'in the field {}',
+    'en la pantalla':
+        'on the screen',
+    'Falta el aviso de IA {}: {}. Agregalo.':
+        'The AI disclosure is missing {}: {}. Add it.',
+    'tiene {} caracteres y entra, pero hay páginas que cuentan cada emoji como 2 o más: así serían {} y el máximo es {}. Miralo en tu pantalla o sacá el emoji.':
+        'has {} characters and fits, but some platforms count each emoji as 2 or more: that would make {} and the maximum is {}. Check it on your screen or take out the emoji.',
+    'El archivo no figura en la ficha. Revisalo.':
+        "The file isn't in the sheet. Check it.",
+    'El origen no coincide con la ficha. Revisalo.':
+        "The origin doesn't match the sheet. Check it.",
+    'La ficha dice que esta foto no se usa o es ajena. Revisala.':
+        "The sheet says this photo isn't used or belongs to someone else. Check it.",
+    'La foto principal está hecha con IA. Usá una foto real.':
+        'The main photo is made with AI. Use a real photo.',
+    'Un render no reemplaza la foto real. Revisala.':
+        "A rendering doesn't replace the real photo. Check it.",
+    'Esta variante no tiene su foto. Pedila o sacá la variante de esta página.':
+        "This variant doesn't have its photo. Ask for it or take the variant off this platform.",
+    'Todavía falta su foto ({}). Pedila.':
+        'Its photo is still missing ({}). Ask for it.',
+    'Falta el link de {} en la tabla fotos de la ficha. Pedilo: en la planilla va el link, no el archivo.':
+        "The link for {} is missing from the sheet's fotos table. Ask for it: the spreadsheet takes the link, not the file.",
+    'No se pudo abrir la planilla que nombra para_importar. Mirá que cada foto tenga ahí su link.':
+        "The spreadsheet named in para_importar couldn't be opened. Check that each photo has its link there.",
+    'Falta el link de {} en la planilla{}. Está en la ficha: copialo.':
+        "The link for {} is missing from the spreadsheet{}. It's in the sheet: copy it.",
+    ', columna ':
+        ', column ',
+    ' · Todavía no está para pegar':
+        ' · Not ready to paste yet',
+    'Estado escrito: {}. No está lista: primero hay que corregir los errores.':
+        "Written status: {}. It isn't ready: the errors have to be corrected first.",
+    'Estado escrito: {}. Estado que corresponde: {}.':
+        'Written status: {}. Correct status: {}.',
+    '\nAvisos que impiden pasar en modo estricto:':
+        '\nWarnings that keep it from passing in strict mode:',
+    '\nSe encontró el motivo esperado.{}':
+        '\nThe expected reason was found.{}',
+    ' Otros motivos: ':
+        ' Other reasons: ',
+    '\nNo se encontró el rechazo esperado. {}':
+        "\nThe expected rejection wasn't found. {}",
+    'Motivos: ':
+        'Reasons: ',
+    'La publicación pasó.':
+        'The listing passed.',
+    'Falta este dato obligatorio de la ficha. Completalo.':
+        'This required sheet fact is missing. Fill it in.',
+    'Falta la tabla de variantes de la ficha. Completala.':
+        "The sheet's variant table is missing. Fill it in.",
+    'Hay un dato pendiente en la tabla de variantes de la ficha. Completalo.':
+        "A fact is pending in the sheet's variant table. Fill it in.",
+    'Falta este campo. Completalo.':
+        'This field is missing. Fill it in.',
+    'No hay reglas para la página «{}». Falta su archivo en paginas/ o no tiene tabla.':
+        'There are no rules for the platform «{}». Its file in paginas/ is missing or has no table.',
+    'El canal «{}» no es de esta página. Tiene que ser: {}.':
+        "The channel «{}» isn't one of this platform's. It must be: {}.",
+    'El país de la publicación es «{}». La ficha dice «{}» y la página sirve en: {}.':
+        "The listing's country is «{}». The sheet says «{}» and the platform works in: {}.",
+    'En la cabecera, {} dice «{}». Tiene que ser: {}.':
+        'In the header, {} says «{}». It must be: {}.',
+    'Hay reglas mal escritas. Corré --revisar-reglas.\n':
+        'Some rules are badly written. Run --revisar-reglas.\n',
+    'Falta un archivo o no se puede leer. Revisá la publicación, la ficha y las carpetas.':
+        "A file is missing or can't be read. Check the listing, the sheet, and the folders.",
+    'Ejemplo: python3 controlar.py PUBLICACION.md FICHA.md':
+        'Example: python3 controlar.py PUBLICACION.md FICHA.md',
+    'No se miraron los frenos de permisos y juguetes: no hay archivos de temas.':
+        "The stops for permissions and toys weren't checked: there are no temas files.",
+    'El estado de este dato no se reconoce. Se toma como FALTA.':
+        "This fact's status isn't recognized. It's treated as FALTA.",
+    'Hay una fila con estado desconocido. Se toma como FALTA.':
+        "A row has an unknown status. It's treated as FALTA.",
+    'Falta la sección motivo_del_freno.':
+        'The motivo_del_freno section is missing.',
+    'Hay un freno. Cambiá el estado a FRENADA.':
+        "There's a stop. Change the status to FRENADA.",
+    'Una publicación frenada no lleva textos para pegar.':
+        'A stopped listing has no texts to paste.',
+    'Este campo no puede quedar vacío. Completalo.':
+        "This field can't be left empty. Fill it in.",
+    'Este campo está vacío. Completalo si corresponde.':
+        'This field is empty. Fill it in if it applies.',
+    'Hay una celda en FALTA en la tabla de variantes. Completala.':
+        "There's a FALTA cell in the variant table. Fill it in.",
+    'El estado escrito promete más de lo que se puede entregar. Cambialo.':
+        'The written status promises more than can be delivered. Change it.',
+    'El estado escrito es más prudente. Revisá si hay otro freno que no vemos.':
+        "The written status is more cautious. Check whether there's another stop we don't see.",
+    'Falta anotarlo en la sección falta.':
+        'It still has to be noted in the falta section.',
+    'Falta la sección para importar.':
+        'The para_importar section is missing.',
+    'Esta página no figura entre las elegidas en la ficha.':
+        "This platform isn't among the ones chosen in the sheet.",
+    'Este nombre de campo no está en la lista de esta página. Se miró solo lo que vale para cualquier campo.':
+        "This field name isn't on this platform's list. Only what applies to any field was checked.",
+    'El bloque no tiene texto para copiar.':
+        'The block has no text to copy.',
+    'Este campo no obligatorio dice FALTA.':
+        'This non-required field says FALTA.',
+    'Hay más de un texto para copiar. Se controló solo el primero.':
+        "There's more than one text to copy. Only the first was checked.",
+    'La línea largo está mal escrita. Corregila.':
+        'The largo line is badly written. Correct it.',
+    'El largo correcto es {} {}. Corregilo.':
+        'The correct length is {} {}. Correct it.',
+    'No se entendieron los argumentos. Ejemplo: python3 controlar.py PUBLICACION.md FICHA.md [--fotos CARPETA] [--hoy 24-dic-2026] [--base CARPETA] [--espera CODIGO]\n':
+        "The arguments weren't understood. Example: python3 controlar.py PUBLICACION.md FICHA.md [--fotos CARPETA] [--hoy 24-dic-2026] [--base CARPETA] [--espera CODIGO]\n",
+    'Controlá una publicación o revisá las reglas.':
+        'Check a listing or review the rules.',
+    'argumentos incompatibles':
+        'incompatible arguments',
+    'faltan archivos':
+        'files are missing',
+    'Fecha de hoy incorrecta: {}.':
+        'Wrong date for today: {}.',
+}}
+
+
+def T(mensaje):
+    """El mensaje en el idioma de este archivo. En castellano queda como está escrito."""
+    return mensaje if IDIOMA == 'es' else MENSAJES[IDIOMA][mensaje]
+
+
 BASE_PREDETERMINADA = Path(__file__).resolve().parent.parent
 COLUMNAS = ['id', 'campo', 'tipo', 'valor', 'exigencia', 'pais', 'alcance',
             'regla', 'nivel', 'rotulo', 'fuente', 'leido', 'rige_desde']
@@ -127,7 +646,7 @@ def seccion(texto, numero):
 def parsear_fecha(texto):
     m = re.fullmatch(r'(\d{2})-([a-z]{3})-(\d{4})', texto)
     if not m or m.group(2) not in MESES:
-        raise ValueError('Usá una fecha como 24-dic-2026')
+        raise ValueError(T('Usá una fecha como 24-dic-2026'))
     return date(int(m.group(3)), MESES.index(m.group(2)) + 1, int(m.group(1)))
 
 
@@ -142,23 +661,23 @@ def cargar_reglas(base):
     base = Path(base)
     filas, paginas, avisos, errores = [], {}, [], []
     if not base.is_dir():
-        return filas, paginas, avisos, ['No existe la carpeta {}.'.format(base)]
+        return filas, paginas, avisos, [T('No existe la carpeta {}.').format(base)]
     for carpeta in ('paginas', 'temas'):
         directorio = base / carpeta
         if not directorio.exists():
-            avisos.append('No hay carpeta {}.'.format(carpeta))
+            avisos.append(T('No hay carpeta {}.').format(carpeta))
             continue
         if not directorio.is_dir():
-            errores.append('No se puede leer {}: no es una carpeta.'.format(carpeta))
+            errores.append(T('No se puede leer {}: no es una carpeta.').format(carpeta))
             continue
         archivos = sorted(directorio.glob('*.md'))
         if not archivos:
-            avisos.append('No hay archivos en {}.'.format(carpeta))
+            avisos.append(T('No hay archivos en {}.').format(carpeta))
         for archivo in archivos:
             try:
                 texto = leer_texto(archivo)
             except (OSError, UnicodeError) as exc:
-                errores.append('No se puede leer {}/{}: {}.'.format(carpeta, archivo.name, exc.strerror if isinstance(exc, OSError) else 'UTF-8 inválido'))
+                errores.append(T('No se puede leer {}/{}: {}.').format(carpeta, archivo.name, exc.strerror if isinstance(exc, OSError) else T('UTF-8 inválido')))
                 continue
             datos = {'archivo': archivo, 'tipo': carpeta, 'campos': set(), 'columnas': {}, 'lineas': {}}
             if carpeta == 'paginas':
@@ -184,18 +703,18 @@ def cargar_reglas(base):
             paginas[(carpeta, archivo.stem)] = datos
             abierta = cerca_abierta(texto)
             if abierta:
-                errores.append('{}:{}: este bloque de código no se cierra; lo que sigue no se puede leer.'.format(Path(carpeta) / archivo.name, abierta))
+                errores.append(T('{}:{}: este bloque de código no se cierra; lo que sigue no se puede leer.').format(Path(carpeta) / archivo.name, abierta))
             leidas = set()
             for n, encabezado, contenido in tablas(texto):
                 if encabezado[:2] != COLUMNAS[:2]:
                     continue
                 if encabezado != COLUMNAS:
-                    errores.append('{}:{}: encabezado de reglas incorrecto; se esperan las 13 columnas en orden.'.format(Path(carpeta) / archivo.name, n))
+                    errores.append(T('{}:{}: encabezado de reglas incorrecto; se esperan las 13 columnas en orden.').format(Path(carpeta) / archivo.name, n))
                     continue
                 for linea, valores in contenido:
                     leidas.add(linea)
                     if len(valores) != len(COLUMNAS):
-                        errores.append('{}:{}: la fila tiene {} columnas; se esperan 13.'.format(Path(carpeta) / archivo.name, linea, len(valores)))
+                        errores.append(T('{}:{}: la fila tiene {} columnas; se esperan 13.').format(Path(carpeta) / archivo.name, linea, len(valores)))
                         continue
                     fila = dict(zip(COLUMNAS, valores))
                     fila.update(archivo=archivo, linea=linea, carpeta=carpeta, nombre=archivo.stem)
@@ -206,7 +725,7 @@ def cargar_reglas(base):
                     continue
                 valores = celdas(linea)
                 if len(valores) >= len(COLUMNAS) - 1 and re.fullmatch(r'[A-Z]{2}-[0-9]+', valores[0]):
-                    errores.append('{}:{}: {}: la fila quedó fuera de la tabla de reglas.'.format(Path(carpeta) / archivo.name, n, valores[0]))
+                    errores.append(T('{}:{}: {}: la fila quedó fuera de la tabla de reglas.').format(Path(carpeta) / archivo.name, n, valores[0]))
     return filas, paginas, avisos, errores
 
 
@@ -236,7 +755,7 @@ def cargar_especificacion(base):
     campos = claves_tabla(publicacion, 4)
     datos = claves_tabla(ficha, 2) | claves_tabla(ficha, 3)
     if not prefijos or not campos or not datos:
-        raise ValueError('Faltan tablas necesarias en las plantillas')
+        raise ValueError(T('Faltan tablas necesarias en las plantillas'))
     return prefijos, campos, datos
 
 
@@ -258,40 +777,40 @@ def campo_propio(campo, campos_de_la_pagina):
 def revisar_valor(tipo, valor, datos):
     if tipo in NUMERICOS:
         if not re.fullmatch(r'<?[0-9]+(?:\.[0-9]+)?', valor):
-            return 'un número con punto decimal opcional y < opcional'
+            return T('un número con punto decimal opcional y < opcional')
         if valor.startswith('<') and Decimal(valor[1:]) <= 0:
-            return 'un límite menor que un número mayor que cero'
+            return T('un límite menor que un número mayor que cero')
     elif tipo == 'completar':
         if valor != 'si':
             return 'si'
     elif tipo in ('texto_prohibido', 'lista_de_valores', 'foto_formatos'):
         elementos = lista(valor)
         if not elementos:
-            return 'elementos entre acentos graves, separados por coma'
+            return T('elementos entre acentos graves, separados por coma')
         if tipo == 'texto_prohibido' and any(x.startswith('clase:') and x[6:] not in CLASES for x in elementos):
-            return 'una clase de texto prohibido conocida'
+            return T('una clase de texto prohibido conocida')
         if tipo == 'foto_formatos' and any(x != x.lower() for x in elementos):
-            return 'formatos en minúsculas entre acentos graves'
+            return T('formatos en minúsculas entre acentos graves')
     elif tipo == 'palabra_con_prueba':
         m = re.fullmatch(r'(.+?)\s+pide\s+([a-z][a-z0-9_]*)', valor)
         if not m or not lista(m.group(1)) or not dato_valido(m.group(2), datos):
-            return 'una lista entre acentos graves, pide y un dato conocido de la ficha'
+            return T('una lista entre acentos graves, pide y un dato conocido de la ficha')
     elif tipo == 'formato_de_dato':
         if valor not in FORMATOS and not re.fullmatch(r'digitos:[1-9][0-9]*(?:,[1-9][0-9]*)*', valor):
-            return 'un formato conocido o digitos: seguido de largos positivos separados por coma'
+            return T('un formato conocido o digitos: seguido de largos positivos separados por coma')
     elif tipo in ('foto_min_px', 'foto_max_px', 'foto_proporcion'):
         separador = ':' if tipo == 'foto_proporcion' else 'x'
         if not re.fullmatch(r'[1-9][0-9]*' + separador + r'[1-9][0-9]*', valor):
-            return 'dos números positivos separados por {}'.format(separador)
+            return T('dos números positivos separados por {}').format(separador)
     elif tipo == 'aviso_ia':
         if not re.fullmatch(r'(?:archivo|campo|pantalla):\S(?:.*\S)?', valor):
-            return 'archivo:, campo: o pantalla: seguido de lo que se avisa'
+            return T('archivo:, campo: o pantalla: seguido de lo que se avisa')
     elif tipo == 'freno':
         m = re.fullmatch(r'(falta|contiene\s+.+?)(?:\s+salvo\s+([a-z][a-z0-9_]*))?', valor)
         if not m or (m.group(1) != 'falta' and not lista(m.group(1)[len('contiene '):])) or (m.group(2) and not dato_valido(m.group(2), datos)):
-            return 'falta o contiene y una lista; salvo puede nombrar un dato conocido de la ficha'
+            return T('falta o contiene y una lista; salvo puede nombrar un dato conocido de la ficha')
     elif tipo == 'a_mano' and not valor.strip():
-        return 'una frase corta'
+        return T('una frase corta')
     return None
 
 
@@ -315,14 +834,14 @@ def juntar_fallas_reglas(base, hoy, filas, paginas, validar_fecha_leido=True):
     fallas = []
     claves_programa = set().union(*OBLIGATORIOS.values())
     if claves_programa != datos:
-        fallas.append('Las claves de la ficha no coinciden con el programa. En la plantilla solamente: {}; en el programa solamente: {}.'.format(', '.join(sorted(datos - claves_programa)) or 'ninguna', ', '.join(sorted(claves_programa - datos)) or 'ninguna'))
+        fallas.append(T('Las claves de la ficha no coinciden con el programa. En la plantilla solamente: {}; en el programa solamente: {}.').format(', '.join(sorted(datos - claves_programa)) or T('ninguna'), ', '.join(sorted(claves_programa - datos)) or T('ninguna')))
     def mostrar_archivo(archivo):
         try:
             return str(Path(archivo).relative_to(base))
         except ValueError:
             return str(Path(archivo).name)
     def informar(archivo, linea, identificador, columna, problema, esperado):
-        fallas.append('{}:{}: {}: {}: {}; se esperaba {}.'.format(mostrar_archivo(archivo), linea, identificador or '(sin id)', columna, problema, esperado))
+        fallas.append(T('{}:{}: {}: {}: {}; se esperaba {}.').format(mostrar_archivo(archivo), linea, identificador or T('(sin id)'), columna, problema, esperado))
     for (_, nombre), pagina in paginas.items():
         if pagina['tipo'] != 'paginas':
             continue
@@ -333,17 +852,17 @@ def juntar_fallas_reglas(base, hoy, filas, paginas, validar_fecha_leido=True):
             valido = bool(valor)
             if clave == 'prefijo':
                 valido = valido and esperado is not None and valor == esperado
-                espera = esperado or 'un archivo con prefijo en la tabla'
+                espera = esperado or T('un archivo con prefijo en la tabla')
             elif clave == 'paises':
                 partes = [x.strip() for x in valor.split(',')]
                 valido = valido and all(x in PAISES for x in partes) and len(set(partes)) == len(partes)
-                espera = 'países conocidos separados por coma'
+                espera = T('países conocidos separados por coma')
             else:
                 partes = [x.strip() for x in valor.split(',')]
                 valido = valido and all(re.fullmatch(r'[a-z][a-z0-9_]*', x) for x in partes) and len(set(partes)) == len(partes) and ('no_tiene' not in partes or len(partes) == 1)
-                espera = 'claves de canales sin tildes ni espacios, o no_tiene'
+                espera = T('claves de canales sin tildes ni espacios, o no_tiene')
             if not valido:
-                informar(archivo, pagina['lineas'].get(clave, 1), '', clave, 'valor inválido o ausente', espera)
+                informar(archivo, pagina['lineas'].get(clave, 1), '', clave, T('valor inválido o ausente'), espera)
     vistos = {}
     for fila in filas:
         archivo, linea, ident = fila['archivo'], fila['linea'], fila['id']
@@ -351,12 +870,12 @@ def juntar_fallas_reglas(base, hoy, filas, paginas, validar_fecha_leido=True):
             informar(archivo, linea, ident, columna, problema, esperado)
         for columna in COLUMNAS[:-1]:
             if not fila[columna]:
-                error(columna, 'está vacío', 'un valor')
+                error(columna, T('está vacío'), T('un valor'))
         prefijo = prefijos.get('{}/{}.md'.format(fila['carpeta'], fila['nombre']))
         if not prefijo or not re.fullmatch(re.escape(prefijo) + r'-[0-9]{2,}', ident):
-            error('id', 'prefijo o número incorrecto', '{}- y dos cifras o más'.format(prefijo or 'un prefijo de la tabla'))
+            error('id', T('prefijo o número incorrecto'), T('{}- y dos cifras o más').format(prefijo or T('un prefijo de la tabla')))
         if ident in vistos:
-            error('id', 'está repetido', 'un id único')
+            error('id', T('está repetido'), T('un id único'))
         vistos[ident] = (archivo, linea)
         pagina = paginas[(fila['carpeta'], fila['nombre'])]
         tipo, valor = fila['tipo'], fila['valor']
@@ -368,32 +887,32 @@ def juntar_fallas_reglas(base, hoy, filas, paginas, validar_fecha_leido=True):
                 # Un tema habla de la licencia o de la marca, que son datos de la ficha.
                 valido = dato_valido(fila['campo'], datos)
         if not valido:
-            error('campo', 'clave desconocida', 'un dato de la ficha' if tipo == 'freno' else 'un campo de la publicación o de la página')
+            error('campo', T('clave desconocida'), T('un dato de la ficha') if tipo == 'freno' else T('un campo de la publicación o de la página'))
         if tipo not in TIPOS:
-            error('tipo', 'tipo desconocido', 'un tipo de la lista cerrada')
+            error('tipo', T('tipo desconocido'), T('un tipo de la lista cerrada'))
         elif fila['nivel'] != 'no_publicado':
             esperado = revisar_valor(tipo, valor, datos)
             if esperado:
-                error('valor', 'formato incorrecto', esperado)
+                error('valor', T('formato incorrecto'), esperado)
         elif valor != 'no_publicado':
-            error('valor', 'no coincide con el nivel', 'no_publicado')
+            error('valor', T('no coincide con el nivel'), 'no_publicado')
         paises = [x.strip() for x in fila['pais'].split(',')]
         if not (paises == ['todos'] or (all(x in PAISES for x in paises) and len(set(paises)) == len(paises))):
-            error('pais', 'países incorrectos', 'todos o países conocidos separados por coma')
+            error('pais', T('países incorrectos'), T('todos o países conocidos separados por coma'))
         canales = [x.strip() for x in pagina.get('canales', '').split(',')]
         if not revisar_alcance(fila['alcance'], canales):
-            error('alcance', 'alcance incorrecto', 'un alcance conocido y condiciones unidas con +')
+            error('alcance', T('alcance incorrecto'), T('un alcance conocido y condiciones unidas con +'))
         niveles = {'oficial', 'de_terceros', 'sin_confirmar', 'criterio_nuestro', 'no_publicado'}
         rotulos = {'confirmada_en_la_fuente', 'sin_confirmar', 'la_abre_una_persona', 'no_corresponde'}
         if fila['nivel'] not in niveles:
-            error('nivel', 'nivel desconocido', 'un nivel de la lista cerrada')
+            error('nivel', T('nivel desconocido'), T('un nivel de la lista cerrada'))
         if fila['rotulo'] not in rotulos:
-            error('rotulo', 'rótulo desconocido', 'un rótulo de la lista cerrada')
+            error('rotulo', T('rótulo desconocido'), T('un rótulo de la lista cerrada'))
         if fila['exigencia'] not in {'obligatoria', 'recomendada', 'no_corresponde'}:
-            error('exigencia', 'exigencia desconocida', 'obligatoria, recomendada o no_corresponde')
+            error('exigencia', T('exigencia desconocida'), T('obligatoria, recomendada o no_corresponde'))
         link = bool(re.fullmatch(r'\[[^\[\]\n]+\]\(https://[^\s()]+(?:\([^\s()]*\)[^\s()]*)*\)', fila['fuente']))
         if not link and fila['fuente'] != 'no_hay':
-            error('fuente', 'fuente incorrecta', 'un solo link https o no_hay cuando corresponda')
+            error('fuente', T('fuente incorrecta'), T('un solo link https o no_hay cuando corresponda'))
         combinaciones = {
             'oficial': ({'confirmada_en_la_fuente', 'la_abre_una_persona'}, {'obligatoria', 'recomendada'}, False),
             'de_terceros': ({'confirmada_en_la_fuente', 'sin_confirmar'}, {'obligatoria', 'recomendada'}, False),
@@ -403,20 +922,20 @@ def juntar_fallas_reglas(base, hoy, filas, paginas, validar_fecha_leido=True):
         if fila['nivel'] in combinaciones:
             rs, es, acepta_no_hay = combinaciones[fila['nivel']]
             if fila['rotulo'] not in rs:
-                error('rotulo', 'no corresponde al nivel', ', '.join(sorted(rs)))
+                error('rotulo', T('no corresponde al nivel'), ', '.join(sorted(rs)))
             if fila['exigencia'] not in es:
-                error('exigencia', 'no corresponde al nivel y tipo', ', '.join(sorted(es)))
+                error('exigencia', T('no corresponde al nivel y tipo'), ', '.join(sorted(es)))
             if fila['fuente'] == 'no_hay' and not acepta_no_hay:
-                error('fuente', 'falta el link para este nivel', 'un link https')
+                error('fuente', T('falta el link para este nivel'), T('un link https'))
         for columna in ('leido', 'rige_desde'):
             if columna == 'rige_desde' and not fila[columna]:
                 continue
             try:
                 fecha = parsear_fecha(fila[columna])
                 if columna == 'leido' and validar_fecha_leido and fecha > hoy + timedelta(days=1):
-                    error(columna, 'la fecha es futura', 'una fecha hasta mañana')
+                    error(columna, T('la fecha es futura'), T('una fecha hasta mañana'))
             except ValueError:
-                error(columna, 'fecha incorrecta', 'una fecha existente como 24-dic-2026')
+                error(columna, T('fecha incorrecta'), T('una fecha existente como 24-dic-2026'))
     pares = [('min_caracteres', 'max_caracteres'), ('min_palabras', 'max_palabras'),
              ('min_bytes', 'max_bytes'), ('min_cantidad', 'max_cantidad'),
              ('foto_min_lado_largo_px', 'foto_max_lado_largo_px'),
@@ -439,7 +958,7 @@ def juntar_fallas_reglas(base, hoy, filas, paginas, validar_fecha_leido=True):
                     imposible = Decimal(a) > limite or (b.startswith('<') and Decimal(a) == limite)
                 if imposible:
                     informar(mayor['archivo'], mayor['linea'], mayor['id'], 'valor',
-                             'rango imposible con {}'.format(menor['id']), 'un máximo compatible con el mínimo')
+                             T('rango imposible con {}').format(menor['id']), T('un máximo compatible con el mínimo'))
     return fallas
 
 
@@ -448,7 +967,7 @@ def revisar_reglas(base, hoy):
     try:
         fallas = juntar_fallas_reglas(base, hoy, filas, paginas)
     except (OSError, UnicodeError, ValueError) as exc:
-        print('No se pudieron leer las plantillas: {}.'.format(exc))
+        print(T('No se pudieron leer las plantillas: {}.').format(exc))
         return 2
     for aviso in avisos:
         print(aviso)
@@ -458,17 +977,17 @@ def revisar_reglas(base, hoy):
         print(fallo)
     archivos = Counter(str(f['archivo']) for f in filas)
     niveles = Counter(f['nivel'] for f in filas)
-    print('Reglas por archivo:')
+    print(T('Reglas por archivo:'))
     for pagina in paginas.values():
         try:
             nombre = str(Path(pagina['archivo']).relative_to(base))
         except ValueError:
             nombre = str(Path(pagina['archivo']).name)
         print('{}: {}'.format(nombre, archivos[str(pagina['archivo'])]))
-    print('Reglas por nivel:')
+    print(T('Reglas por nivel:'))
     for nivel, cantidad in sorted(niveles.items()):
         print('{}: {}'.format(nivel, cantidad))
-    print('Total: {} reglas; {} fallas.'.format(len(filas), len(fallas) + len(errores)))
+    print(T('Total: {} reglas; {} fallas.').format(len(filas), len(fallas) + len(errores)))
     if errores:
         return 2
     return 1 if fallas else 0
@@ -602,46 +1121,46 @@ def evaluar_texto_regla(tipo, valor, texto, campo=''):
         if not texto.strip():
             return []
         if 'caracteres' in tipo:
-            cantidad, unidad = contar_caracteres(texto), 'caracteres'
+            cantidad, unidad = contar_caracteres(texto), T('caracteres')
         elif 'palabras' in tipo:
             cantidad = sum(any(c.isalnum() for c in palabra) for palabra in texto.split())
-            unidad = 'palabras'
+            unidad = T('palabras')
         else:
             cantidad, unidad = len(texto.encode('utf-8')), 'bytes'
         limite = Decimal(valor.lstrip('<'))
         maximo = tipo.startswith('max_')
         falla = (Decimal(cantidad) >= limite if valor.startswith('<') else Decimal(cantidad) > limite) if maximo else Decimal(cantidad) < limite
         if falla:
-            instruccion = 'Sacá' if maximo else 'Agregá'
+            instruccion = T('Sacá') if maximo else T('Agregá')
             diferencia = abs(Decimal(cantidad) - limite) + (1 if valor.startswith('<') and maximo else 0)
             if valor.startswith('<') and maximo:
-                return ['tiene {} {} y tiene que tener menos de {}. {} {}.'.format(cantidad, unidad, limite, instruccion, diferencia)]
-            return ['tiene {} {} y el {} es {}. {} {}.'.format(cantidad, unidad, 'máximo' if maximo else 'mínimo', valor, instruccion, diferencia)]
+                return [T('tiene {} {} y tiene que tener menos de {}. {} {}.').format(cantidad, unidad, limite, instruccion, diferencia)]
+            return [T('tiene {} {} y el {} es {}. {} {}.').format(cantidad, unidad, T('máximo') if maximo else T('mínimo'), valor, instruccion, diferencia)]
         return []
     if tipo == 'texto_prohibido':
         encontrados = [x for x in (lista(valor) or []) if x.startswith('clase:') and buscar_clase(texto, x[6:])]
         encontrados += [x for x in (lista(valor) or []) if not x.startswith('clase:') and buscar_termino(texto, x)]
-        nombres = {'link': 'un link', 'telefono': 'un teléfono', 'mail': 'un mail', 'html': 'código HTML', 'emoji': 'un emoji', 'mayusculas': 'todo en mayúsculas'}
+        nombres = {'link': T('un link'), 'telefono': T('un teléfono'), 'mail': T('un mail'), 'html': T('código HTML'), 'emoji': T('un emoji'), 'mayusculas': T('todo en mayúsculas')}
         presentados = []
         for encontrado in encontrados:
             if encontrado.startswith('clase:repetida_'):
                 numero = int(encontrado.rsplit('_', 1)[1])
                 palabras = re.findall(r'[^\W\d_]+', normalizar_busqueda(texto), re.UNICODE)
                 repetidas = [palabra for palabra, cantidad in Counter(palabras).items() if cantidad >= numero and palabra not in CONECTORES]
-                presentados.extend('la misma palabra {} veces o más: {}'.format(numero, palabra) for palabra in repetidas)
+                presentados.extend(T('la misma palabra {} veces o más: {}').format(numero, palabra) for palabra in repetidas)
             elif encontrado.startswith('clase:'):
                 presentados.append(nombres.get(encontrado[6:], encontrado))
             else:
                 presentados.append(encontrado)
-        return ['contiene {}. Sacalo o cambialo.'.format(', '.join(presentados))] if presentados else []
+        return [T('contiene {}. Sacalo o cambialo.').format(', '.join(presentados))] if presentados else []
     if tipo == 'lista_de_valores':
-        return [] if texto in (lista(valor) or []) else ['el valor no está entre los permitidos: {}. Elegí uno de la lista.'.format(valor)]
+        return [] if texto in (lista(valor) or []) else [T('el valor no está entre los permitidos: {}. Elegí uno de la lista.').format(valor)]
     if tipo == 'formato_de_dato':
-        ejemplos = {'numero': 'un número solo, como 15.5', 'entero': 'un número entero, como 15', 'numero_kg': 'un número solo, en kilos, como 0.35', 'entero_g': 'un número entero, en gramos, como 350', 'numero_cm': 'un número solo, en centímetros, como 15.5', 'entero_cm': 'un número entero, en centímetros, como 15', 'numero_y_moneda': 'un número y la moneda, como 15000 ARS', 'sin_tildes_ni_espacios': 'un texto sin tildes ni espacios, como producto123'}
-        ejemplo = ejemplos.get(valor, 'un código de {} cifras, como {}'.format(valor[8:].replace(',', ' o '), '1' * int(valor[8:].split(',')[0])) if valor.startswith('digitos:') else valor)
+        ejemplos = {'numero': T('un número solo, como 15.5'), 'entero': T('un número entero, como 15'), 'numero_kg': T('un número solo, en kilos, como 0.35'), 'entero_g': T('un número entero, en gramos, como 350'), 'numero_cm': T('un número solo, en centímetros, como 15.5'), 'entero_cm': T('un número entero, en centímetros, como 15'), 'numero_y_moneda': T('un número y la moneda, como 15000 ARS'), 'sin_tildes_ni_espacios': T('un texto sin tildes ni espacios, como producto123')}
+        ejemplo = ejemplos.get(valor, T('un código de {} cifras, como {}').format(valor[8:].replace(',', T(' o ')), '1' * int(valor[8:].split(',')[0])) if valor.startswith('digitos:') else valor)
         if campo in ('medidas', 'paquete_medidas') and valor not in ('numero_y_moneda', 'sin_tildes_ni_espacios') and not valor.startswith('digitos:'):
-            ejemplo += ', con tres números separados por x, como 5 x 8 x 15'
-        return [] if formato_correcto(texto, valor, campo) else ['tiene que ser {}. Corregilo.'.format(ejemplo)]
+            ejemplo += T(', con tres números separados por x, como 5 x 8 x 15')
+        return [] if formato_correcto(texto, valor, campo) else [T('tiene que ser {}. Corregilo.').format(ejemplo)]
     return None
 
 
@@ -676,17 +1195,17 @@ def medida_declarada(texto):
 
 def leer_tiff_foto(data, inicio=0):
     if len(data) < inicio + 8:
-        raise ValueError('archivo cortado')
+        raise ValueError(T('archivo cortado'))
     firma = data[inicio:inicio + 2]
     if firma not in (b'II', b'MM'):
-        raise ValueError('archivo TIFF inválido')
+        raise ValueError(T('archivo TIFF inválido'))
     orden = 'little' if firma == b'II' else 'big'
     def numero(pos, tam):
         if pos < inicio or pos + tam > len(data):
-            raise ValueError('archivo cortado')
+            raise ValueError(T('archivo cortado'))
         return int.from_bytes(data[pos:pos + tam], orden)
     if numero(inicio + 2, 2) != 42:
-        raise ValueError('archivo TIFF inválido')
+        raise ValueError(T('archivo TIFF inválido'))
     ifd = inicio + numero(inicio + 4, 4)
     cantidad = numero(ifd, 2)
     ancho = alto = None
@@ -714,11 +1233,11 @@ def dimensiones_jpg(data):
     orientacion = 1
     while pos < len(data):
         if data[pos] != 255:
-            raise ValueError('archivo JPG inválido')
+            raise ValueError(T('archivo JPG inválido'))
         while pos < len(data) and data[pos] == 255:
             pos += 1
         if pos >= len(data):
-            raise ValueError('archivo cortado')
+            raise ValueError(T('archivo cortado'))
         marcador = data[pos]
         pos += 1
         if marcador in (0xd9, 0xda):
@@ -726,10 +1245,10 @@ def dimensiones_jpg(data):
         if marcador in (0x01,) or 0xd0 <= marcador <= 0xd7:
             continue
         if pos + 2 > len(data):
-            raise ValueError('archivo cortado')
+            raise ValueError(T('archivo cortado'))
         largo = int.from_bytes(data[pos:pos + 2], 'big')
         if largo < 2 or pos + largo > len(data):
-            raise ValueError('archivo cortado')
+            raise ValueError(T('archivo cortado'))
         cuerpo = data[pos + 2:pos + largo]
         if marcador == 0xe1 and cuerpo.startswith(b'Exif\x00\x00'):
             try:
@@ -738,12 +1257,12 @@ def dimensiones_jpg(data):
                 pass
         if marcador in (0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf):
             if len(cuerpo) < 6:
-                raise ValueError('archivo cortado')
+                raise ValueError(T('archivo cortado'))
             alto = int.from_bytes(cuerpo[1:3], 'big')
             ancho = int.from_bytes(cuerpo[3:5], 'big')
         pos += largo
     if not ancho or not alto or not data.endswith(b'\xff\xd9'):
-        raise ValueError('archivo JPG cortado o sin medidas')
+        raise ValueError(T('archivo JPG cortado o sin medidas'))
     if orientacion in (5, 6, 7, 8):
         ancho, alto = alto, ancho
     return ancho, alto
@@ -757,19 +1276,19 @@ def reconocer_foto(data):
     elif data.startswith(b'\x89PNG\r\n\x1a\n'):
         formato = 'png'
         if len(data) < 33 or data[12:16] != b'IHDR' or b'IEND' not in data:
-            raise ValueError('archivo PNG cortado')
+            raise ValueError(T('archivo PNG cortado'))
         ancho = int.from_bytes(data[16:20], 'big')
         alto = int.from_bytes(data[20:24], 'big')
     elif data.startswith((b'GIF87a', b'GIF89a')):
         formato = 'gif'
         if len(data) < 14 or not data.endswith(b'\x3b'):
-            raise ValueError('archivo GIF cortado')
+            raise ValueError(T('archivo GIF cortado'))
         ancho = int.from_bytes(data[6:8], 'little')
         alto = int.from_bytes(data[8:10], 'little')
     elif data.startswith(b'RIFF') and data[8:12] == b'WEBP':
         formato = 'webp'
         if len(data) < 30 or int.from_bytes(data[4:8], 'little') + 8 > len(data):
-            raise ValueError('archivo WebP cortado')
+            raise ValueError(T('archivo WebP cortado'))
         tipo = data[12:16]
         if tipo == b'VP8X':
             ancho = 1 + int.from_bytes(data[24:27], 'little')
@@ -781,11 +1300,11 @@ def reconocer_foto(data):
             bits = int.from_bytes(data[21:25], 'little')
             ancho, alto = (bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1
         else:
-            raise ValueError('archivo WebP no reconocido')
+            raise ValueError(T('archivo WebP no reconocido'))
     elif data.startswith(b'BM'):
         formato = 'bmp'
         if len(data) < 26 or int.from_bytes(data[2:6], 'little') > len(data):
-            raise ValueError('archivo BMP cortado')
+            raise ValueError(T('archivo BMP cortado'))
         dib = int.from_bytes(data[14:18], 'little')
         if dib == 12:
             ancho = int.from_bytes(data[18:20], 'little')
@@ -794,7 +1313,7 @@ def reconocer_foto(data):
             ancho = int.from_bytes(data[18:22], 'little', signed=True)
             alto = abs(int.from_bytes(data[22:26], 'little', signed=True))
         else:
-            raise ValueError('archivo BMP no reconocido')
+            raise ValueError(T('archivo BMP no reconocido'))
     elif data.startswith((b'II*\x00', b'MM\x00*')):
         formato = 'tiff'
         ancho, alto, _ = leer_tiff_foto(data)
@@ -805,13 +1324,13 @@ def reconocer_foto(data):
         elif any(x in marcas for x in (b'heic', b'heix', b'hevc', b'hevx', b'mif1', b'msf1')):
             formato = 'heic'
         else:
-            raise ValueError('formato de imagen no reconocido')
+            raise ValueError(T('formato de imagen no reconocido'))
     elif re.search(br'<svg(?:\s|>)', data[:4096], re.I):
         formato = 'svg'
     else:
-        raise ValueError('formato de imagen no reconocido')
+        raise ValueError(T('formato de imagen no reconocido'))
     if formato not in ('heic', 'avif', 'svg') and (not ancho or not alto or ancho < 0 or alto < 0):
-        raise ValueError('la imagen no tiene medidas válidas')
+        raise ValueError(T('la imagen no tiene medidas válidas'))
     return formato, ancho, alto
 
 
@@ -820,7 +1339,7 @@ def inspeccionar_foto(archivo, medida, carpeta=None):
     if carpeta is None:
         avisos = []
         if any(declarado[x] is None for x in declarado):
-            avisos.append('No se pudo medir toda la foto. Completá la línea medida o pasá la carpeta de fotos.')
+            avisos.append(T('No se pudo medir toda la foto. Completá la línea medida o pasá la carpeta de fotos.'))
         return declarado, avisos
     datos = {'ancho': None, 'alto': None, 'formato': None, 'bytes': None}
     avisos = []
@@ -828,14 +1347,14 @@ def inspeccionar_foto(archivo, medida, carpeta=None):
         base = Path(carpeta).resolve(strict=True)
         ruta = (base / archivo).resolve(strict=True)
         if not ruta.is_relative_to(base) or ruta == base:
-            raise ValueError('el archivo está fuera de la carpeta de fotos')
+            raise ValueError(T('el archivo está fuera de la carpeta de fotos'))
         contenido = ruta.read_bytes()
         datos['bytes'] = len(contenido)
         datos['formato'], datos['ancho'], datos['alto'] = reconocer_foto(contenido)
         extension = ruta.suffix.lower().lstrip('.')
         extension = {'jpeg': 'jpg', 'tif': 'tiff'}.get(extension, extension)
         if extension != datos['formato']:
-            avisos.append('El formato real es {}, pero el nombre termina en {}. Corregí el nombre.'.format(datos['formato'], extension or 'sin extensión'))
+            avisos.append(T('El formato real es {}, pero el nombre termina en {}. Corregí el nombre.').format(datos['formato'], extension or T('sin extensión')))
         distintos = []
         for clave in datos:
             if declarado[clave] is None or datos[clave] is None or declarado[clave] == datos[clave]:
@@ -844,11 +1363,11 @@ def inspeccionar_foto(archivo, medida, carpeta=None):
                 continue
             distintos.append(clave)
         if distintos:
-            avisos.append('La línea medida no coincide con el archivo en: {}. Vale el archivo.'.format(', '.join(distintos)))
+            avisos.append(T('La línea medida no coincide con el archivo en: {}. Vale el archivo.').format(', '.join(distintos)))
         if datos['ancho'] is None or datos['alto'] is None:
-            avisos.append('No se pudo medir el ancho y el alto de esta foto.')
+            avisos.append(T('No se pudo medir el ancho y el alto de esta foto.'))
     except (OSError, ValueError, OverflowError) as exc:
-        avisos.append('No se pudo leer o medir la foto: {}. Revisá el archivo.'.format(exc.strerror if isinstance(exc, OSError) else exc))
+        avisos.append(T('No se pudo leer o medir la foto: {}. Revisá el archivo.').format(exc.strerror if isinstance(exc, OSError) else exc))
     return datos, avisos
 
 
@@ -858,43 +1377,43 @@ def evaluar_regla_foto(tipo, valor, datos):
         if datos['formato'] is None:
             return None
         aceptados = ['jpg' if x == 'jpeg' else x for x in lista(valor)]
-        return '' if datos['formato'] in aceptados else 'El formato es {} y los aceptados son {}. Cambiá el archivo.'.format(datos['formato'], ', '.join(aceptados))
+        return '' if datos['formato'] in aceptados else T('El formato es {} y los aceptados son {}. Cambiá el archivo.').format(datos['formato'], ', '.join(aceptados))
     if tipo == 'foto_max_mb':
         if datos['bytes'] is None:
             return None
         medida = Decimal(datos['bytes']) / Decimal(1000000)
         limite = Decimal(valor.lstrip('<'))
         excede = medida >= limite if valor.startswith('<') else medida > limite
-        return 'Pesa {} MB y el máximo es {} MB. Reducí el archivo.'.format(medida, valor) if excede else ''
+        return T('Pesa {} MB y el máximo es {} MB. Reducí el archivo.').format(medida, valor) if excede else ''
     if ancho is None or alto is None:
         return None
     if tipo in ('foto_min_px', 'foto_max_px'):
         limite_ancho, limite_alto = (int(x) for x in valor.split('x'))
         excede = (ancho < limite_ancho or alto < limite_alto) if tipo == 'foto_min_px' else (ancho > limite_ancho or alto > limite_alto)
         if excede:
-            return 'Mide {}x{} píxeles y el {} es {}. Cambiá la imagen.'.format(ancho, alto, 'mínimo' if tipo == 'foto_min_px' else 'máximo', valor)
+            return T('Mide {}x{} píxeles y el {} es {}. Cambiá la imagen.').format(ancho, alto, T('mínimo') if tipo == 'foto_min_px' else T('máximo'), valor)
         return ''
     if tipo == 'foto_proporcion':
         a, b = (int(x) for x in valor.split(':'))
         if abs(ancho * b - alto * a) <= max(a, b):
             return ''
-        return 'Mide {}x{} píxeles y la proporción pedida es {}. Ajustá la imagen.'.format(ancho, alto, valor)
+        return T('Mide {}x{} píxeles y la proporción pedida es {}. Ajustá la imagen.').format(ancho, alto, valor)
     if tipo == 'foto_max_megapixeles':
         medida = Decimal(ancho * alto) / Decimal(1000000)
-        unidad = 'megapíxeles'
+        unidad = T('megapíxeles')
     elif 'lado_largo' in tipo:
-        medida, unidad = Decimal(max(ancho, alto)), 'píxeles en el lado largo'
+        medida, unidad = Decimal(max(ancho, alto)), T('píxeles en el lado largo')
     elif 'lado_corto' in tipo:
-        medida, unidad = Decimal(min(ancho, alto)), 'píxeles en el lado corto'
+        medida, unidad = Decimal(min(ancho, alto)), T('píxeles en el lado corto')
     else:
         return None
     limite = Decimal(valor.lstrip('<'))
     if '_min_' in tipo:
-        incumple, etiqueta = medida < limite, 'mínimo'
+        incumple, etiqueta = medida < limite, T('mínimo')
     else:
-        incumple, etiqueta = (medida >= limite if valor.startswith('<') else medida > limite), 'máximo'
+        incumple, etiqueta = (medida >= limite if valor.startswith('<') else medida > limite), T('máximo')
     if incumple:
-        return 'Tiene {} {} y el {} es {}. Cambiá la imagen.'.format(medida, unidad, etiqueta, valor)
+        return T('Tiene {} {} y el {} es {}. Cambiá la imagen.').format(medida, unidad, etiqueta, valor)
     return ''
 
 
@@ -1057,17 +1576,17 @@ def cd_barra(valor, esperado, campo):
         return resultado
     if valor == 'no_tiene':
         if re.search(r'\d', esperado):
-            resultado.append(('ERRORES', 'codigo_de_barras', campo, 'La ficha trae un código y acá dice no_tiene. Poné el de la ficha.'))
+            resultado.append(('ERRORES', 'codigo_de_barras', campo, T('La ficha trae un código y acá dice no_tiene. Poné el de la ficha.')))
         return resultado
     valor = re.sub(r'\D', '', valor)
     esperado = re.sub(r'\D', '', esperado)
     if valor:
         if valor != esperado:
-            resultado.append(('ERRORES', 'codigo_de_barras', campo, 'El código no coincide con la ficha. Usá el de la ficha.'))
+            resultado.append(('ERRORES', 'codigo_de_barras', campo, T('El código no coincide con la ficha. Usá el de la ficha.')))
         if len(valor) not in (8, 12, 13, 14):
-            resultado.append(('AVISOS', 'codigo_de_barras', campo, 'No se puede comprobar la última cifra con este largo. Mirá la regla de dígitos de la página.'))
+            resultado.append(('AVISOS', 'codigo_de_barras', campo, T('No se puede comprobar la última cifra con este largo. Mirá la regla de dígitos de la página.')))
         elif not cd_gtin(valor):
-            resultado.append(('ERRORES', 'codigo_de_barras', campo, 'La última cifra del código no cierra. Revisá el código.'))
+            resultado.append(('ERRORES', 'codigo_de_barras', campo, T('La última cifra del código no cierra. Revisá el código.')))
     return resultado
 
 
@@ -1143,8 +1662,8 @@ def juzgar_edad(minimo, maximo, escrito, de_la_ficha):
         return None
     dichas = ', '.join(dict.fromkeys('«{}»'.format(valor) for _, _, valor in de_la_ficha))
     if any(a <= minimo and (b is None or (maximo is not None and maximo <= b)) for a, b, _ in de_la_ficha):
-        return 'AVISOS', 'dice «{}». Entra en la edad de la ficha ({}), pero ese rango no está anotado. Confirmalo con la persona.'.format(escrito, dichas)
-    return 'ERRORES', 'dice «{}» y contradice la edad de la ficha ({}). Corregilo.'.format(escrito, dichas)
+        return 'AVISOS', T('dice «{}». Entra en la edad de la ficha ({}), pero ese rango no está anotado. Confirmalo con la persona.').format(escrito, dichas)
+    return 'ERRORES', T('dice «{}» y contradice la edad de la ficha ({}). Corregilo.').format(escrito, dichas)
 
 
 def sacar_edades(texto, de_la_ficha, habla_de_edad=False, unidad='años'):
@@ -1187,7 +1706,7 @@ def controlar_edad(campo, bloque, de_la_ficha):
         filas.append(fila)
     if len(puntas) == 2:
         (minimo, fila_min), (maximo, fila_max) = puntas['minim'], puntas['maxim']
-        marcas.append(juzgar_edad(minimo, maximo, 'de {} a {}'.format(fila_min['valor'], fila_max['valor']), de_la_ficha))
+        marcas.append(juzgar_edad(minimo, maximo, T('de {} a {}').format(fila_min['valor'], fila_max['valor']), de_la_ficha))
         fila_min['valor'] = fila_max['valor'] = ''
     if filas:
         bloque['tabla'] = filas
@@ -1263,7 +1782,7 @@ def comparar_datos(campos, datos, variantes_ficha, variantes_pub, excluidos, fot
             aceptados = [datos.get(campo)] + (codigos_por_variante if campo == 'codigo_fabricante' else [])
             aceptados = {cd_normalizar(x).strip() for x in aceptados if x}
             if aceptados and cd_normalizar(texto).strip() not in aceptados:
-                resultado.append(('AVISOS', 'dato_fuera_de_la_ficha', campo, 'No coincide con la ficha. Revisá el dato.'))
+                resultado.append(('AVISOS', 'dato_fuera_de_la_ficha', campo, T('No coincide con la ficha. Revisá el dato.')))
             continue
         texto_medible = '\n'.join(partes)
         cantidades, codigos = cd_medidas(texto_medible)
@@ -1317,7 +1836,7 @@ def comparar_datos(campos, datos, variantes_ficha, variantes_pub, excluidos, fot
                     pares = re.findall(r'([^\W\d_]+)\s+' + original + r'(?!\w)', cd_normalizar(texto_medible))
                     ajenos = [x for x in pares if original not in en_codigos.get(x, {original})]
                     if ajenos:
-                        resultado.append(('ERRORES', 'dato_fuera_de_la_ficha', campo, 'dice {0}-{1}, y en los códigos de la ficha {0} va con {2}. Corregilo. Si es una medida, sumá la unidad.'.format(ajenos[0], original, ' o '.join(sorted(en_codigos[ajenos[0]])))))
+                        resultado.append(('ERRORES', 'dato_fuera_de_la_ficha', campo, T('dice {0}-{1}, y en los códigos de la ficha {0} va con {2}. Corregilo. Si es una medida, sumá la unidad.').format(ajenos[0], original, T(' o ').join(sorted(en_codigos[ajenos[0]])))))
                         continue
             if not coincide:
                 aviso = articulo or (not clase and con_otra_unidad and not cuenta_otra_cosa(texto_medible, original))
@@ -1328,22 +1847,22 @@ def comparar_datos(campos, datos, variantes_ficha, variantes_pub, excluidos, fot
                     if coincidencia:
                         mostrado = coincidencia.group()
                 if aviso and not articulo:
-                    mensaje = 'dice {} sin la unidad, y en la ficha está con unidad. Escribila.'.format(mostrado)
+                    mensaje = T('dice {} sin la unidad, y en la ficha está con unidad. Escribila.').format(mostrado)
                 else:
-                    mensaje = 'dice {} y ese dato no está en la ficha. Corregilo o completá la ficha.'.format(mostrado)
+                    mensaje = T('dice {} y ese dato no está en la ficha. Corregilo o completá la ficha.').format(mostrado)
                 resultado.append(('AVISOS' if aviso else 'ERRORES', 'dato_fuera_de_la_ficha', campo, mensaje))
         for codigo in sorted(codigos - codigos_validos):
-            resultado.append(('ERRORES', 'dato_fuera_de_la_ficha', campo, '{} no figura en la ficha. Sacalo o completá la ficha.'.format(codigo)))
+            resultado.append(('ERRORES', 'dato_fuera_de_la_ficha', campo, T('{} no figura en la ficha. Sacalo o completá la ficha.').format(codigo)))
         materiales_texto = cd_materiales(texto)
         for material, dudoso in materiales_texto.items():
             if material == 'acero' and 'acero inoxidable' in materiales_texto and 'acero inoxidable' not in materiales_campo:
                 continue
             if material not in materiales_campo and not (material == 'plastico' and CD_PLASTICOS.intersection(materiales_campo)):
-                resultado.append(('AVISOS' if dudoso else 'ERRORES', 'dato_fuera_de_la_ficha', campo, '{} no figura como material en la ficha. Revisalo.'.format(material)))
+                resultado.append(('AVISOS' if dudoso else 'ERRORES', 'dato_fuera_de_la_ficha', campo, T('{} no figura como material en la ficha. Revisalo.').format(material)))
         for palabra in str(datos.get('no_decir', '')).split(','):
             palabra = cd_normalizar(palabra.strip())
             if palabra and re.search(r'(?<!\w)' + re.escape(palabra) + r'(?!\w)', cd_normalizar(texto)):
-                resultado.append(('AVISOS', 'dato_fuera_de_la_ficha', campo, 'Aparece «{}», que está en no_decir. Revisalo.'.format(palabra)))
+                resultado.append(('AVISOS', 'dato_fuera_de_la_ficha', campo, T('Aparece «{}», que está en no_decir. Revisalo.').format(palabra)))
     if 'codigo_de_barras' in campos:
         resultado.extend(cd_barra(campos['codigo_de_barras'].get('valor', ''), datos.get('codigo_de_barras', ''), 'codigo_de_barras'))
     por_id = {v.get('variante'): v for v in variantes_ficha}
@@ -1357,16 +1876,16 @@ def comparar_datos(campos, datos, variantes_ficha, variantes_pub, excluidos, fot
         if propio == 'FALTA':
             continue
         if not propio or propio == 'no_aplica' or propio in vistos:
-            resultado.append(('ERRORES', 'codigo_propio', campo, 'El código propio está vacío o repetido. Usá uno distinto por variante.'))
+            resultado.append(('ERRORES', 'codigo_propio', campo, T('El código propio está vacío o repetido. Usá uno distinto por variante.')))
         vistos.add(propio)
         original = por_id.get(identificador)
         if original is None:
-            resultado.append(('AVISOS', 'dato_fuera_de_la_ficha', campo, 'Esta variante no figura en la ficha. Revisala.'))
+            resultado.append(('AVISOS', 'dato_fuera_de_la_ficha', campo, T('Esta variante no figura en la ficha. Revisala.')))
             continue
         resultado.extend(cd_barra(fila.get('codigo_de_barras', ''), original.get('codigo_de_barras', ''), campo))
         codigo = str(fila.get('codigo_fabricante', '')).strip()
         if not vacio(codigo) and codigo not in ('no_tiene', lo_que_cambia(original).get('codigo_fabricante') or datos.get('codigo_fabricante')):
-            resultado.append(('ERRORES', 'dato_fuera_de_la_ficha', campo, 'codigo_fabricante no es el de esta variante en la ficha. Corregilo o, si tiene uno propio, anotalo en la columna cambia.'))
+            resultado.append(('ERRORES', 'dato_fuera_de_la_ficha', campo, T('codigo_fabricante no es el de esta variante en la ficha. Corregilo o, si tiene uno propio, anotalo en la columna cambia.')))
         for clave in ('opcion_1', 'opcion_2', 'opcion_3', 'codigo_propio', 'precio', 'stock'):
             a, b = str(fila.get(clave, '')).strip(), str(original.get(clave, '')).strip()
             igual = a == b
@@ -1375,9 +1894,9 @@ def comparar_datos(campos, datos, variantes_ficha, variantes_pub, excluidos, fot
                 numeros_b, _ = cd_medidas(b)
                 igual = bool(numeros_a and numeros_b and numeros_a[0][2] & numeros_b[0][2])
             if not igual and a != 'FALTA':
-                resultado.append(('ERRORES' if clave in ('codigo_propio', 'precio', 'stock') else 'AVISOS', 'dato_fuera_de_la_ficha', campo, '{} no coincide con la ficha. Revisalo.'.format(clave)))
+                resultado.append(('ERRORES' if clave in ('codigo_propio', 'precio', 'stock') else 'AVISOS', 'dato_fuera_de_la_ficha', campo, T('{} no coincide con la ficha. Revisalo.').format(clave)))
     for identificador in sorted(set(por_id) - ids_pub):
-        resultado.append(('AVISOS', 'dato_fuera_de_la_ficha', 'variantes ' + str(identificador), 'Esta variante de la ficha no figura en la publicación. Revisala.'))
+        resultado.append(('AVISOS', 'dato_fuera_de_la_ficha', 'variantes ' + str(identificador), T('Esta variante de la ficha no figura en la publicación. Revisala.')))
     return list(dict.fromkeys(resultado))
 
 
@@ -1395,7 +1914,7 @@ def tablas_dict(texto):
     for _, columnas, filas in tablas(texto):
         for _, valores in filas:
             if len(valores) != len(columnas):
-                raise ValueError('La fila «{}» de la tabla que empieza con «{}» tiene {} celdas y tienen que ser {}. Si el texto lleva una barra vertical, va con una barra invertida adelante.'.format(valores[0], columnas[0], len(valores), len(columnas)))
+                raise ValueError(T('La fila «{}» de la tabla que empieza con «{}» tiene {} celdas y tienen que ser {}. Si el texto lleva una barra vertical, va con una barra invertida adelante.').format(valores[0], columnas[0], len(valores), len(columnas)))
         # `no_tiene` entre acentos graves es lo mismo que no_tiene.
         resultado.append([dict(zip(columnas, [re.sub(r'^`([^`]*)`$', r'\1', v) for v in valores])) for _, valores in filas])
     return resultado
@@ -1413,7 +1932,7 @@ def leer_publicacion(texto):
     texto = quitar_cerca_entera(texto)
     documentos = separar_encabezados(texto, r'^#\s+publicacion\s+\S+')
     if len(documentos) != 1:
-        raise ValueError('Tiene que haber una sola publicación con su cabecera.')
+        raise ValueError(T('Tiene que haber una sola publicación con su cabecera.'))
     texto = documentos[0][1]
     visibles = list(lineas_visibles(texto))
     primera = next((n for n, l in visibles if re.match(r'^#{2,3}\s+', l)), len(texto.split('\n')) + 1)
@@ -1421,7 +1940,7 @@ def leer_publicacion(texto):
     cab = {r.get('dato'): r.get('valor', '') for t in tablas_cab for r in t if 'dato' in r and 'valor' in r}
     necesarias = {'producto', 'pagina', 'canal', 'pais', 'estado', 'forma_de_carga', 'textos_hechos_por', 'largo_contado_por', 'fecha_de_armado'}
     if any(not cab.get(k) for k in necesarias):
-        raise ValueError('Falta la cabecera o le faltan datos: {}.'.format(', '.join(sorted(k for k in necesarias if not cab.get(k)))))
+        raise ValueError(T('Falta la cabecera o le faltan datos: {}.').format(', '.join(sorted(k for k in necesarias if not cab.get(k)))))
     campos = {}
     lineas = texto.split('\n')
     posiciones = [(n - 1, re.match(r'^###\s+(.+?)(?:\s+·.*)?\s*$', l)) for n, l in visibles]
@@ -1444,7 +1963,7 @@ def leer_publicacion(texto):
             atributos['cantidad_textos'] = len(cercas)
         atributos['tabla'] = next(iter(tablas_dict(bloque)), [])
         if m.group(1) in campos:
-            raise ValueError('El campo {} aparece en dos bloques.'.format(m.group(1)))
+            raise ValueError(T('El campo {} aparece en dos bloques.').format(m.group(1)))
         campos[m.group(1)] = atributos
     secciones = {}
     for i, (n, linea) in enumerate(visibles):
@@ -1461,7 +1980,7 @@ def leer_ficha(texto, codigo):
     negocio = [t for m, t in piezas if m.group(1) == 'datos_del_negocio']
     productos = [t for m, t in piezas if m.group(1) == 'ficha ' + codigo]
     if len(negocio) != 1 or len(productos) != 1:
-        raise ValueError('En la ficha tiene que haber un solo «# datos_del_negocio» (hay {}) y un solo «# ficha {}» (hay {}).'.format(len(negocio), codigo, len(productos)))
+        raise ValueError(T('En la ficha tiene que haber un solo «# datos_del_negocio» (hay {}) y un solo «# ficha {}» (hay {}).').format(len(negocio), codigo, len(productos)))
     datos, estados = {}, {}
     for contenido in negocio + productos:
         for tabla in tablas_dict(contenido):
@@ -1469,11 +1988,11 @@ def leer_ficha(texto, codigo):
                 if 'dato' in fila and 'estado' in fila:
                     clave = fila['dato'].strip('`')
                     if clave in datos:
-                        raise ValueError('El dato {} está repetido en la ficha.'.format(clave))
+                        raise ValueError(T('El dato {} está repetido en la ficha.').format(clave))
                     datos[clave] = fila.get('valor', '')
                     estados[clave] = fila['estado']
     if not datos:
-        raise ValueError('Falta la tabla de datos de la ficha.')
+        raise ValueError(T('Falta la tabla de datos de la ficha.'))
     variantes, fotos = [], []
     for tabla in tablas_dict(productos[0]):
         if tabla and 'variante' in tabla[0] and 'opcion_1' in tabla[0]:
@@ -1516,8 +2035,8 @@ def ordenar_valores(datos, estados, agregar):
                 datos[clave] = simple
             continue
         estados[clave] = 'FALTA'
-        esperado = 'no, o si: y cuál es' if clave in CON_RESPALDO else 'uno de los que nombra ficha_producto.md'
-        agregar('AVISOS', 'ficha', clave, 'dice «{}» y tiene que ser {}. Se toma como FALTA.'.format(valor, esperado))
+        esperado = T('no, o si: y cuál es') if clave in CON_RESPALDO else T('uno de los que nombra ficha_producto.md')
+        agregar('AVISOS', 'ficha', clave, T('dice «{}» y tiene que ser {}. Se toma como FALTA.').format(valor, esperado))
 
 
 def anios_desde(edad):
@@ -1589,11 +2108,11 @@ def controlar_licencia(datos, agregar):
     propia = normalizar_busqueda(licencia).strip() == 'propia'
     permiso = bool(re.match(r'^s[ií]:\s*\S', datos.get('permiso_del_autor', ''), re.I))
     if propia and de_otro and permiso:
-        agregar('AVISOS', 'licencia', 'licencia', 'dice propia, pero el diseño es de {}. Anotá el nombre de la licencia del modelo.'.format(autor))
+        agregar('AVISOS', 'licencia', 'licencia', T('dice propia, pero el diseño es de {}. Anotá el nombre de la licencia del modelo.').format(autor))
     elif propia and de_otro:
-        agregar('ERRORES', 'licencia', 'licencia', 'dice propia, pero el diseño es de {} y no hay un permiso suyo por escrito. Así no se puede vender. Anotá la licencia del modelo, o el permiso en permiso_del_autor.'.format(autor))
+        agregar('ERRORES', 'licencia', 'licencia', T('dice propia, pero el diseño es de {} y no hay un permiso suyo por escrito. Así no se puede vender. Anotá la licencia del modelo, o el permiso en permiso_del_autor.').format(autor))
     elif not propia and not permiso and not licencia_deja_vender(licencia):
-        agregar('ERRORES', 'licencia', 'licencia', 'dice «{}», y eso no deja claro que la pieza se pueda vender. Hace falta un permiso del autor por escrito, en permiso_del_autor. Si la licencia sí deja vender, anotá: uso comercial permitido, y el nombre. Si el diseño es de la persona, va propia.'.format(licencia))
+        agregar('ERRORES', 'licencia', 'licencia', T('dice «{}», y eso no deja claro que la pieza se pueda vender. Hace falta un permiso del autor por escrito, en permiso_del_autor. Si la licencia sí deja vender, anotá: uso comercial permitido, y el nombre. Si el diseño es de la persona, va propia.').format(licencia))
 
 
 # Datos, códigos y valores que se eligen de una lista: no llevan promesas.
@@ -1704,7 +2223,7 @@ def elegir_por_categoria(reglas, datos, campos):
 
 
 def texto_de_categoria(parte):
-    return ' Vale solo para: {}. Si no es tu caso, no la mires.'.format(parte[10:].strip())
+    return T(' Vale solo para: {}. Si no es tu caso, no la mires.').format(parte[10:].strip())
 
 
 def clasificar(regla, hoy):
@@ -1733,38 +2252,38 @@ def lo_que_pide_la_pagina(regla, titulo, reglas):
             if len(valores) > 1 and nombre_simple(valores[0]) == nombre_simple(titulo):
                 texto = re.sub(r'\[([^\]]+)\]\([^)\s]+\)', r'\1', valores[1]).replace('`', '')
                 dudosas = [r['id'] for r in reglas if r['nivel'] == 'sin_confirmar' and re.search(r'\b' + r['id'] + r'\b', texto)]
-                duda = ' No pudimos confirmar en la página oficial: {}.'.format(', '.join(dudosas)) if dudosas else ''
-                return ' En {}: {}.'.format(valores[0], texto.rstrip('.')) + duda
+                duda = T(' No pudimos confirmar en la página oficial: {}.').format(', '.join(dudosas)) if dudosas else ''
+                return T(' En {}: {}.').format(valores[0], texto.rstrip('.')) + duda
     return ''
 
 
 def detalle_regla(regla, hoy):
-    texto = ' Te toca por la categoría: {}.'.format(regla['por_categoria']) if regla.get('por_categoria') else ''
+    texto = T(' Te toca por la categoría: {}.').format(regla['por_categoria']) if regla.get('por_categoria') else ''
     for parte in regla['alcance'].split(' + '):
         if parte.startswith('categoria:'):
             texto += texto_de_categoria(parte)
         elif parte == 'segun_la_categoria':
-            texto += ' El límite cambia con la categoría.'
+            texto += T(' El límite cambia con la categoría.')
     if regla.get('rige_desde') and parsear_fecha(regla['rige_desde']) > hoy:
-        texto += ' Todavía no rige: empieza el {}.'.format(regla['rige_desde'])
+        texto += T(' Todavía no rige: empieza el {}.').format(regla['rige_desde'])
     dias = (hoy - parsear_fecha(regla['leido'])).days
     if dias > DIAS_LECTURA_VIEJA:
-        texto += ' Esa lectura tiene {} días.'.format(dias)
+        texto += T(' Esa lectura tiene {} días.').format(dias)
     fuente = regla['fuente']
     link = re.match(r'^\[[^]]+\]\((.+)\)$', fuente)
     url = link.group(1) if link else fuente
     nivel = regla['nivel']
     if nivel == 'oficial':
-        texto += ' Leída en la página oficial el {}: {}'.format(regla['leido'], url)
+        texto += T(' Leída en la página oficial el {}: {}').format(regla['leido'], url)
     elif nivel == 'de_terceros':
-        texto += ' Esto lo dice otro sitio, no la página: {}'.format(url)
+        texto += T(' Esto lo dice otro sitio, no la página: {}').format(url)
     elif nivel == 'sin_confirmar':
-        texto += ' No lo pudimos confirmar en la página oficial. Si tu pantalla muestra otro, vale el de tu pantalla. {}'.format(url)
+        texto += T(' No lo pudimos confirmar en la página oficial. Si tu pantalla muestra otro, vale el de tu pantalla. {}').format(url)
     elif nivel == 'criterio_nuestro' and regla['carpeta'] == 'temas':
         # Un tema vale para todas las páginas: no se puede decir que esta no lo pide.
-        texto += ' Es criterio nuestro para todas las páginas; puede que la tuya también lo pida.'
+        texto += T(' Es criterio nuestro para todas las páginas; puede que la tuya también lo pida.')
     elif nivel == 'criterio_nuestro':
-        texto += ' La página no lo pide; lo recomendamos nosotros.'
+        texto += T(' La página no lo pide; lo recomendamos nosotros.')
     return texto
 
 
@@ -1775,9 +2294,9 @@ def detalle_manual(regla, mensaje=None):
     for parte in regla['alcance'].split(' + '):
         if parte.startswith('categoria:'):
             texto += texto_de_categoria(parte)
-    rotulo = {'sin_confirmar': ' (sin confirmar)', 'de_terceros': ' (lo dice otro sitio)', 'criterio_nuestro': ' (consejo nuestro)'}
+    rotulo = {'sin_confirmar': T(' (sin confirmar)'), 'de_terceros': T(' (lo dice otro sitio)'), 'criterio_nuestro': T(' (consejo nuestro)')}
     if regla['carpeta'] == 'temas':
-        rotulo['criterio_nuestro'] = ' (criterio nuestro para todas las páginas)'
+        rotulo['criterio_nuestro'] = T(' (criterio nuestro para todas las páginas)')
     return texto + rotulo.get(regla['nivel'], '')
 
 def combinar_foto(bloque, fotos):
@@ -1835,17 +2354,17 @@ def controlar_reglas(reglas, cab, validos, campos, fotos, fotos_ficha, medidas, 
             if not corresponde(r, cab['pais'], validos, cab):
                 continue
             if tipo == 'min_cantidad' and cantidad == 0 and clave != 'foto':
-                nombres = {'vineta': 'viñetas', 'texto_alternativo': 'textos alternativos', 'variantes': 'variantes', 'caracteristicas': 'características', 'etiquetas': 'etiquetas', 'video': 'videos', 'foto_secundaria': 'fotos secundarias'}
-                agregar('PARA MIRAR A MANO', r['id'], r['campo'], detalle_manual(r, 'la publicación no trae {}. Si las ponés, van {} o más.'.format(nombres.get(clave, clave), r['valor'])))
+                nombres = {'vineta': T('viñetas'), 'texto_alternativo': T('textos alternativos'), 'variantes': T('variantes'), 'caracteristicas': T('características'), 'etiquetas': T('etiquetas'), 'video': 'videos', 'foto_secundaria': T('fotos secundarias')}
+                agregar('PARA MIRAR A MANO', r['id'], r['campo'], detalle_manual(r, T('la publicación no trae {}. Si las ponés, van {} o más.').format(nombres.get(clave, clave), r['valor'])))
                 continue
             limite = Decimal(r['valor'].lstrip('<'))
             falla = cantidad < limite if tipo.startswith('min') else (cantidad >= limite if r['valor'].startswith('<') else cantidad > limite)
             if falla:
                 diferencia = abs(Decimal(cantidad) - limite) + (1 if tipo.startswith('max') and r['valor'].startswith('<') else 0)
-                instruccion = 'Sumá' if tipo.startswith('min') else 'Sacá'
-                descripcion = 'mínimo' if tipo.startswith('min') else 'máximo'
-                texto_limite = 'tiene que haber menos de {}'.format(limite) if r['valor'].startswith('<') else 'el {} es {}'.format(descripcion, limite)
-                agregar(clasificar(r, hoy), r['id'], clave, 'hay {} y {}. {} {}.'.format(cantidad, texto_limite, instruccion, diferencia) + detalle_regla(r, hoy))
+                instruccion = T('Sumá') if tipo.startswith('min') else T('Sacá')
+                descripcion = T('mínimo') if tipo.startswith('min') else T('máximo')
+                texto_limite = T('tiene que haber menos de {}').format(limite) if r['valor'].startswith('<') else T('el {} es {}').format(descripcion, limite)
+                agregar(clasificar(r, hoy), r['id'], clave, T('hay {} y {}. {} {}.').format(cantidad, texto_limite, instruccion, diferencia) + detalle_regla(r, hoy))
             continue
         if tipo == 'max_caracteres_total':
             seleccion = [(r['campo'], {'valor': ''.join(v.get('valor', '') for _, v in seleccion)})] if seleccion else []
@@ -1869,9 +2388,9 @@ def controlar_reglas(reglas, cab, validos, campos, fotos, fotos_ficha, medidas, 
                     for palabra in lista(partes[0]) or []:
                         if buscar_termino(texto, palabra):
                             if termino_negado(texto, palabra):
-                                agregar('AVISOS', r['id'], clave, 'La frase {} está negada. Revisá el sentido.'.format(palabra) + detalle_regla(r, hoy))
+                                agregar('AVISOS', r['id'], clave, T('La frase {} está negada. Revisá el sentido.').format(palabra) + detalle_regla(r, hoy))
                             else:
-                                mensajes.append('La frase {} no tiene respaldo en {}. Sacala o sumá la prueba.'.format(palabra, partes[1]))
+                                mensajes.append(T('La frase {} no tiene respaldo en {}. Sacala o sumá la prueba.').format(palabra, partes[1]))
             elif tipo == 'aviso_ia':
                 donde, contenido = r['valor'].split(':', 1)
                 nombre, _, esperado = contenido.partition('=')
@@ -1889,10 +2408,10 @@ def controlar_reglas(reglas, cab, validos, campos, fotos, fotos_ficha, medidas, 
                         if presente and nombre.lower() == 'digitalsourcetype':
                             # Las IA la escriben adentro del certificado C2PA, y Google la pide en los datos XMP.
                             if not any(marca in x for x in re.findall(rb'<x:xmpmeta.*?</x:xmpmeta>', datos, re.S)):
-                                agregar('AVISOS', r['id'], clave, 'La marca de IA está, pero no en el lugar habitual: puede estar solo en el certificado C2PA. No sabemos si alcanza. Está en fotos/pedidos_de_imagen.md, punto 8.' + detalle_regla(r, hoy))
+                                agregar('AVISOS', r['id'], clave, T('La marca de IA está, pero no en el lugar habitual: puede estar solo en el certificado C2PA. No sabemos si alcanza. Está en fotos/pedidos_de_imagen.md, punto 8.') + detalle_regla(r, hoy))
                     except (OSError, ValueError):
                         presente = True
-                        agregar('AVISOS', r['id'], clave, 'No se pudo abrir el archivo para mirar si trae el aviso de IA.' + detalle_regla(r, hoy))
+                        agregar('AVISOS', r['id'], clave, T('No se pudo abrir el archivo para mirar si trae el aviso de IA.') + detalle_regla(r, hoy))
                 else:
                     if donde == 'pantalla':
                         presente = bool(aviso.strip())
@@ -1902,10 +2421,10 @@ def controlar_reglas(reglas, cab, validos, campos, fotos, fotos_ficha, medidas, 
                         # Sin la foto a mano se mira la línea aviso_ia, que es obligatoria si hay una regla.
                         presente = nombre.lower() in aviso.lower() or bool(esperado and esperado.lower() in aviso.lower())
                         if presente:
-                            agregar('AVISOS', r['id'], clave, 'No se abrió el archivo de la foto. Mirá si adentro trae el aviso de IA: {}.'.format(contenido) + detalle_regla(r, hoy))
-                lugares = {'archivo': 'en el archivo de la foto' if args.fotos else 'en la línea aviso_ia y en el archivo de la foto', 'campo': 'en el campo {}'.format(nombre), 'pantalla': 'en la pantalla'}
+                            agregar('AVISOS', r['id'], clave, T('No se abrió el archivo de la foto. Mirá si adentro trae el aviso de IA: {}.').format(contenido) + detalle_regla(r, hoy))
+                lugares = {'archivo': T('en el archivo de la foto') if args.fotos else T('en la línea aviso_ia y en el archivo de la foto'), 'campo': T('en el campo {}').format(nombre), 'pantalla': T('en la pantalla')}
                 pedido = '«{}»'.format(esperado) if donde == 'campo' and esperado else contenido
-                mensajes = [] if presente else ['Falta el aviso de IA {}: {}. Agregalo.'.format(lugares.get(donde, donde), pedido)]
+                mensajes = [] if presente else [T('Falta el aviso de IA {}: {}. Agregalo.').format(lugares.get(donde, donde), pedido)]
             else:
                 if tipo == 'formato_de_dato' and texto.strip() == 'no_tiene':
                     mensajes = []
@@ -1917,7 +2436,7 @@ def controlar_reglas(reglas, cab, validos, campos, fotos, fotos_ficha, medidas, 
                     unidades = len(normalizar_conteo(texto).encode('utf-16-le')) // 2
                     limite = Decimal(r['valor'].lstrip('<'))
                     if unidades > limite or (r['valor'].startswith('<') and unidades == limite):
-                        agregar('AVISOS', r['id'], clave, 'tiene {} caracteres y entra, pero hay páginas que cuentan cada emoji como 2 o más: así serían {} y el máximo es {}. Miralo en tu pantalla o sacá el emoji.'.format(contar_caracteres(texto), unidades, r['valor']) + detalle_regla(r, hoy))
+                        agregar('AVISOS', r['id'], clave, T('tiene {} caracteres y entra, pero hay páginas que cuentan cada emoji como 2 o más: así serían {} y el máximo es {}. Miralo en tu pantalla o sacá el emoji.').format(contar_caracteres(texto), unidades, r['valor']) + detalle_regla(r, hoy))
             if mensajes is None:
                 if not tipo.startswith('foto_'):
                     agregar('PARA MIRAR A MANO', r['id'], r['campo'], detalle_manual(r))
@@ -1936,17 +2455,17 @@ def controlar_fotos(campos, fotos, args, agregar):
             continue
         original = fotos_ficha.get(bloque['archivo'])
         if not original:
-            agregar('AVISOS', 'foto', clave, 'El archivo no figura en la ficha. Revisalo.')
+            agregar('AVISOS', 'foto', clave, T('El archivo no figura en la ficha. Revisalo.'))
         else:
             if bloque.get('origen') != original.get('origen'):
-                agregar('AVISOS', 'foto', clave, 'El origen no coincide con la ficha. Revisalo.')
+                agregar('AVISOS', 'foto', clave, T('El origen no coincide con la ficha. Revisalo.'))
             if original.get('se_usa', '').startswith('no') or original.get('de_quien_es') == 'ajena':
-                agregar('AVISOS', 'foto', clave, 'La ficha dice que esta foto no se usa o es ajena. Revisala.')
+                agregar('AVISOS', 'foto', clave, T('La ficha dice que esta foto no se usa o es ajena. Revisala.'))
         if clave == 'foto_1':
             if bloque.get('origen') == 'hecha_con_ia' or (original and original.get('origen') == 'hecha_con_ia'):
-                agregar('ERRORES', 'foto_1_real', clave, 'La foto principal está hecha con IA. Usá una foto real.')
+                agregar('ERRORES', 'foto_1_real', clave, T('La foto principal está hecha con IA. Usá una foto real.'))
             if 'render' in (bloque.get('que_muestra', '') + ' ' + (original or {}).get('que_muestra', '')).lower():
-                agregar('AVISOS', 'foto_1_real', clave, 'Un render no reemplaza la foto real. Revisala.')
+                agregar('AVISOS', 'foto_1_real', clave, T('Un render no reemplaza la foto real. Revisala.'))
         medida, avisos_foto = inspeccionar_foto(bloque['archivo'], bloque.get('medida', ''), args.fotos)
         medidas[clave] = medida
         for aviso in avisos_foto:
@@ -1959,16 +2478,16 @@ def controlar_foto_por_variante(reglas_pagina, cab, validos, campos, hoy, agrega
     piden = [r for r in reglas_pagina if r['tipo'] == 'a_mano' and r['nivel'] != 'no_publicado'
              and r['campo'] in ('foto', 'foto_1', 'foto_secundaria')
              and 'cuando:tiene_variantes' in r['alcance'].split(' + ') and 'categoria:' not in r['alcance']
-             and buscar_termino(r['valor'], 'por variante') and corresponde(r, cab['pais'], validos, cab)]
+             and any(buscar_termino(r['valor'], x) for x in ('por variante', 'per variant')) and corresponde(r, cab['pais'], validos, cab)]
     for fila in campos.get('variantes', {}).get('tabla', []):
         nombradas = re.findall(r'foto_\d+', fila.get('fotos', ''))
         if any(not vacio(campos.get(n, {}).get('archivo', '')) for n in nombradas):
             continue
         clave = 'variantes ' + fila.get('variante', '')
         for r in piden:
-            agregar(clasificar(r, hoy), r['id'], clave, 'Esta variante no tiene su foto. Pedila o sacá la variante de esta página.' + detalle_regla(r, hoy))
+            agregar(clasificar(r, hoy), r['id'], clave, T('Esta variante no tiene su foto. Pedila o sacá la variante de esta página.') + detalle_regla(r, hoy))
         if nombradas and not piden:
-            agregar('AVISOS', 'foto', clave, 'Todavía falta su foto ({}). Pedila.'.format(', '.join(nombradas)))
+            agregar('AVISOS', 'foto', clave, T('Todavía falta su foto ({}). Pedila.').format(', '.join(nombradas)))
 
 
 def leer_planilla(publicacion, para_importar):
@@ -1997,7 +2516,7 @@ def controlar_link_de_fotos(reglas_pagina, cab, validos, campos, fotos, columnas
     piden = [r for r in reglas_pagina if r['tipo'] == 'a_mano' and r['nivel'] != 'no_publicado'
              and r['campo'] in ('foto', 'foto_1', 'foto_secundaria')
              and 'cuando:se_importa' in r['alcance'].split(' + ')
-             and buscar_termino(r['valor'], 'link de la foto')]
+             and any(buscar_termino(r['valor'], x) for x in ('link de la foto', 'link to the photo'))]
     fotos_ficha = {f.get('archivo'): f for f in fotos}
     planilla = leer_planilla(args.publicacion, para_importar) if piden else None
     de_fotos = set().union(*(nombres for campo, nombres in columnas.items() if re.fullmatch(r'foto_\d+', campo)))
@@ -2008,16 +2527,16 @@ def controlar_link_de_fotos(reglas_pagina, cab, validos, campos, fotos, columnas
             original = fotos_ficha.get(bloque['archivo'], {})
             link = original.get('link', '').strip() if original.get('estado') != 'FALTA' else ''
             if not re.fullmatch(r'https?://\S+', link):
-                mensaje = 'Falta el link de {} en la tabla fotos de la ficha. Pedilo: en la planilla va el link, no el archivo.'.format(bloque['archivo'])
+                mensaje = T('Falta el link de {} en la tabla fotos de la ficha. Pedilo: en la planilla va el link, no el archivo.').format(bloque['archivo'])
             elif planilla is None:
-                agregar('AVISOS', r['id'], 'planilla', 'No se pudo abrir la planilla que nombra para_importar. Mirá que cada foto tenga ahí su link.' + detalle_regla(r, hoy))
+                agregar('AVISOS', r['id'], 'planilla', T('No se pudo abrir la planilla que nombra para_importar. Mirá que cada foto tenga ahí su link.') + detalle_regla(r, hoy))
                 continue
             else:
                 # La principal va en su columna. Las demás, en cualquiera de fotos: la de un color es la principal de su fila.
                 propias = de_fotos if re.fullmatch(r'foto_\d+', clave) and clave != 'foto_1' else columnas.get(clave)
                 if esta_en_la_planilla(link, planilla, propias):
                     continue
-                mensaje = 'Falta el link de {} en la planilla{}. Está en la ficha: copialo.'.format(bloque['archivo'], ', columna ' + ' o '.join(sorted(propias)) if propias else '')
+                mensaje = T('Falta el link de {} en la planilla{}. Está en la ficha: copialo.').format(bloque['archivo'], T(', columna ') + T(' o ').join(sorted(propias)) if propias else '')
             if r['exigencia'] == 'obligatoria' and 'categoria:' not in r['alcance']:
                 faltantes.add('fotos')
                 agregar('FALTA', r['id'], clave, mensaje + detalle_regla(r, hoy))
@@ -2036,12 +2555,12 @@ def mostrar_resultado(resultado, estado, cab, reglas, args):
                        if fila[0] == 'largo' or fila[0] in reglas_estrictas]
     rechazo = bool(resultado['ERRORES'] or (args.estricto and avisos_estrictos))
     titulo = 'NO PASA' if rechazo else ('PASA CON AVISOS' if resultado['AVISOS'] else 'PASA')
-    extra = ' · Todavía no está para pegar' if not rechazo and estado != 'LISTA_PARA_PEGAR' else ''
+    extra = T(' · Todavía no está para pegar') if not rechazo and estado != 'LISTA_PARA_PEGAR' else ''
     print('{} · {} · {} · {}{}'.format(titulo, cab['producto'], cab['pagina'], cab['pais'], extra))
     if resultado['ERRORES'] and estado == 'LISTA_PARA_PEGAR':
-        print('Estado escrito: {}. No está lista: primero hay que corregir los errores.'.format(cab['estado']))
+        print(T('Estado escrito: {}. No está lista: primero hay que corregir los errores.').format(cab['estado']))
     else:
-        print('Estado escrito: {}. Estado que corresponde: {}.'.format(cab['estado'], estado))
+        print(T('Estado escrito: {}. Estado que corresponde: {}.').format(cab['estado'], estado))
     for seccion, filas_resultado in resultado.items():
         if not filas_resultado:
             continue
@@ -2052,16 +2571,16 @@ def mostrar_resultado(resultado, estado, cab, reglas, args):
         for codigo, campo, mensaje in filas_resultado:
             print('[{}] {}: {}'.format(codigo, campo, mensaje))
     if args.estricto and avisos_estrictos:
-        print('\nAvisos que impiden pasar en modo estricto:')
+        print(T('\nAvisos que impiden pasar en modo estricto:'))
         for codigo, campo, mensaje in avisos_estrictos:
             print('[{}] {}: {}'.format(codigo, campo, mensaje))
     if args.espera:
         motivos = {codigo for seccion in ('FRENOS', 'FALTA', 'ERRORES') for codigo, campo, mensaje in resultado[seccion]}
         if rechazo and args.espera in motivos:
             otros = motivos - {args.espera}
-            print('\nSe encontró el motivo esperado.{}'.format(' Otros motivos: ' + ', '.join(sorted(otros)) + '.' if otros else ''))
+            print(T('\nSe encontró el motivo esperado.{}').format(T(' Otros motivos: ') + ', '.join(sorted(otros)) + '.' if otros else ''))
             return 0
-        print('\nNo se encontró el rechazo esperado. {}'.format('Motivos: ' + ', '.join(sorted(motivos)) + '.' if rechazo else 'La publicación pasó.'))
+        print(T('\nNo se encontró el rechazo esperado. {}').format(T('Motivos: ') + ', '.join(sorted(motivos)) + '.' if rechazo else T('La publicación pasó.')))
         return 1
     return 1 if rechazo else 0
 
@@ -2087,13 +2606,13 @@ def controlar_campos_vacios(datos, estados, variantes, campos, reglas_pagina, ca
     for clave in sorted(obligatorios):
         if clave not in datos or estados.get(clave) == 'FALTA' or datos.get(clave) in ('FALTA', '') or (clave in no_admiten_no_aplica and (estados.get(clave) == 'no_aplica' or datos.get(clave) == 'no_aplica')):
             faltantes.add(clave)
-            agregar('FALTA', 'falta', clave, 'Falta este dato obligatorio de la ficha. Completalo.')
+            agregar('FALTA', 'falta', clave, T('Falta este dato obligatorio de la ficha. Completalo.'))
     if datos.get('tiene_variantes') == 'si' and not variantes:
         faltantes.add('variantes')
-        agregar('FALTA', 'falta', 'variantes', 'Falta la tabla de variantes de la ficha. Completala.')
+        agregar('FALTA', 'falta', 'variantes', T('Falta la tabla de variantes de la ficha. Completala.'))
     if any('FALTA' in fila.values() for fila in variantes):
         faltantes.add('variantes')
-        agregar('FALTA', 'falta', 'variantes', 'Hay un dato pendiente en la tabla de variantes de la ficha. Completalo.')
+        agregar('FALTA', 'falta', 'variantes', T('Hay un dato pendiente en la tabla de variantes de la ficha. Completalo.'))
     requeridos = {'titulo', 'descripcion', 'foto_1'}
     if datos.get('tiene_variantes') == 'si':
         requeridos.add('variantes')
@@ -2102,7 +2621,7 @@ def controlar_campos_vacios(datos, estados, variantes, campos, reglas_pagina, ca
         valor = bloque.get('archivo', '') if clave == 'foto_1' else (bloque.get('tabla', []) if clave == 'variantes' else bloque.get('valor', ''))
         if not valor or (isinstance(valor, str) and vacio(valor)):
             faltantes.add(clave)
-            agregar('FALTA', 'falta', clave, 'Falta este campo. Completalo.')
+            agregar('FALTA', 'falta', clave, T('Falta este campo. Completalo.'))
 
 
 def controlar_frenos(reglas, cab, titulo, validos, datos_freno, hoy, agregar):
@@ -2130,48 +2649,48 @@ def controlar_publicacion(args, hoy):
         reglas_pagina = [r for r in filas if r['carpeta'] == 'paginas' and r['nombre'] == cab['pagina']]
         temas = [r for r in filas if r['carpeta'] == 'temas']
         if not pagina or not reglas_pagina:
-            raise ValueError('No hay reglas para la página «{}». Falta su archivo en paginas/ o no tiene tabla.'.format(cab['pagina']))
+            raise ValueError(T('No hay reglas para la página «{}». Falta su archivo en paginas/ o no tiene tabla.').format(cab['pagina']))
         if cab['canal'] not in [s.strip() for s in pagina.get('canales', '').split(',')]:
-            raise ValueError('El canal «{}» no es de esta página. Tiene que ser: {}.'.format(cab['canal'], pagina.get('canales', '')))
+            raise ValueError(T('El canal «{}» no es de esta página. Tiene que ser: {}.').format(cab['canal'], pagina.get('canales', '')))
         if cab['pais'] not in [s.strip() for s in pagina.get('paises', '').split(',')] or cab['pais'] != datos.get('pais_de_venta'):
-            raise ValueError('El país de la publicación es «{}». La ficha dice «{}» y la página sirve en: {}.'.format(cab['pais'], datos.get('pais_de_venta', 'nada'), pagina.get('paises', '')))
+            raise ValueError(T('El país de la publicación es «{}». La ficha dice «{}» y la página sirve en: {}.').format(cab['pais'], datos.get('pais_de_venta', 'nada'), pagina.get('paises', '')))
         for clave, valores in {'estado': ('FRENADA', 'FALTA_UN_DATO_TUYO', 'LISTA_PARA_PEGAR'), 'forma_de_carga': ('pegar', 'importar'), 'textos_hechos_por': ('ia', 'persona', 'ia_y_persona')}.items():
             if cab[clave] not in valores:
-                raise ValueError('En la cabecera, {} dice «{}». Tiene que ser: {}.'.format(clave, cab[clave], ', '.join(valores)))
+                raise ValueError(T('En la cabecera, {} dice «{}». Tiene que ser: {}.').format(clave, cab[clave], ', '.join(valores)))
         paginas_relevantes = {k: v for k, v in paginas.items()
                               if k == ('paginas', cab['pagina']) or k[0] == 'temas'}
         fallas = juntar_fallas_reglas(args.base, hoy, reglas_pagina + temas,
                                       paginas_relevantes, validar_fecha_leido=False)
         if fallas:
-            raise ValueError('Hay reglas mal escritas. Corré --revisar-reglas.\n' + '\n'.join(fallas))
+            raise ValueError(T('Hay reglas mal escritas. Corré --revisar-reglas.\n') + '\n'.join(fallas))
         if errores:
             relevantes = [e for e in errores if e.startswith('temas') or e.startswith('paginas/{}'.format(cab['pagina']))]
             if relevantes:
-                raise ValueError('Hay reglas mal escritas. Corré --revisar-reglas.\n' + '\n'.join(relevantes))
+                raise ValueError(T('Hay reglas mal escritas. Corré --revisar-reglas.\n') + '\n'.join(relevantes))
     except (OSError, UnicodeError, ValueError) as exc:
         print('NO SE PUDO CONTROLAR · {} · {} · {}'.format(cab.get('producto', '?'), cab.get('pagina', '?'), cab.get('pais', '?')))
         if isinstance(exc, OSError):
-            print('Falta un archivo o no se puede leer. Revisá la publicación, la ficha y las carpetas.')
-            print('Ejemplo: python3 controlar.py PUBLICACION.md FICHA.md')
+            print(T('Falta un archivo o no se puede leer. Revisá la publicación, la ficha y las carpetas.'))
+            print(T('Ejemplo: python3 controlar.py PUBLICACION.md FICHA.md'))
         else:
             print(str(exc))
         return 2
     reglas = reglas_pagina + temas
     ordenar_valores(datos, estados, agregar)
     if not temas:
-        agregar('AVISOS', 'temas', 'temas', 'No se miraron los frenos de permisos y juguetes: no hay archivos de temas.')
+        agregar('AVISOS', 'temas', 'temas', T('No se miraron los frenos de permisos y juguetes: no hay archivos de temas.'))
     estados_admitidos = {'lo_dijo_la_persona', 'leido_en_tu_publicacion', 'visto_en_la_foto', 'FALTA', 'no_aplica'}
     for clave, valor in list(estados.items()):
         if valor not in estados_admitidos:
             estados[clave] = 'FALTA'
-            agregar('AVISOS', 'estado', clave, 'El estado de este dato no se reconoce. Se toma como FALTA.')
+            agregar('AVISOS', 'estado', clave, T('El estado de este dato no se reconoce. Se toma como FALTA.'))
     for nombre, filas in (('variantes', variantes), ('fotos', fotos)):
         for fila in filas:
             if fila.get('estado') not in estados_admitidos:
                 fila['estado'] = 'FALTA'
-                agregar('AVISOS', 'estado', nombre, 'Hay una fila con estado desconocido. Se toma como FALTA.')
+                agregar('AVISOS', 'estado', nombre, T('Hay una fila con estado desconocido. Se toma como FALTA.'))
     if cab['estado'] == 'FRENADA' and 'motivo_del_freno' not in secciones:
-        agregar('AVISOS', 'motivo_del_freno', 'motivo_del_freno', 'Falta la sección motivo_del_freno.')
+        agregar('AVISOS', 'motivo_del_freno', 'motivo_del_freno', T('Falta la sección motivo_del_freno.'))
     validos = {k: v for k, v in datos.items() if estados.get(k) not in ('FALTA', 'no_aplica') and v not in ('FALTA', 'no_aplica')}
     datos_freno = {k: ('FALTA' if estados.get(k) == 'FALTA' else
                        'no_aplica' if estados.get(k) == 'no_aplica' else v)
@@ -2183,9 +2702,9 @@ def controlar_publicacion(args, hoy):
     if resultado['FRENOS']:
         estado = 'FRENADA'
         if cab['estado'] != 'FRENADA':
-            agregar('ERRORES', 'estado', 'estado', 'Hay un freno. Cambiá el estado a FRENADA.')
+            agregar('ERRORES', 'estado', 'estado', T('Hay un freno. Cambiá el estado a FRENADA.'))
         if cab['estado'] == 'FRENADA' and any(v.get('cantidad_textos') and not vacio(v.get('valor', '')) for v in campos.values()):
-            agregar('ERRORES', 'estado', 'estado', 'Una publicación frenada no lleva textos para pegar.')
+            agregar('ERRORES', 'estado', 'estado', T('Una publicación frenada no lleva textos para pegar.'))
     else:
         controlar_licencia(validos, agregar)
         controlar_campos_vacios(datos, estados, variantes, campos, reglas_pagina, cab, validos, hoy, faltantes, agregar)
@@ -2207,46 +2726,46 @@ def controlar_publicacion(args, hoy):
                 if vacio(bloque.get('valor', bloque.get('archivo', ''))) and not bloque.get('tabla'):
                     if r['exigencia'] == 'obligatoria' and 'categoria:' not in r['alcance']:
                         faltantes.add(clave)
-                        agregar('FALTA', r['id'], clave, 'Este campo no puede quedar vacío. Completalo.' + detalle_regla(r, hoy))
+                        agregar('FALTA', r['id'], clave, T('Este campo no puede quedar vacío. Completalo.') + detalle_regla(r, hoy))
                     else:
-                        agregar('AVISOS', r['id'], clave, 'Este campo está vacío. Completalo si corresponde.' + detalle_regla(r, hoy))
+                        agregar('AVISOS', r['id'], clave, T('Este campo está vacío. Completalo si corresponde.') + detalle_regla(r, hoy))
         if any('FALTA' in fila.values() for fila in campos.get('variantes', {}).get('tabla', [])):
             faltantes.add('variantes')
-            agregar('FALTA', 'falta', 'variantes', 'Hay una celda en FALTA en la tabla de variantes. Completala.')
+            agregar('FALTA', 'falta', 'variantes', T('Hay una celda en FALTA en la tabla de variantes. Completala.'))
         controlar_link_de_fotos(reglas_pagina, cab, validos, campos, fotos, pagina['columnas'], args, secciones.get('para_importar', ''), hoy, faltantes, agregar)
         estado = 'FALTA_UN_DATO_TUYO' if faltantes else 'LISTA_PARA_PEGAR'
         jerarquia = {'FRENADA': 0, 'FALTA_UN_DATO_TUYO': 1, 'LISTA_PARA_PEGAR': 2}
         if jerarquia[cab['estado']] > jerarquia[estado]:
-            agregar('ERRORES', 'estado', 'estado', 'El estado escrito promete más de lo que se puede entregar. Cambialo.')
+            agregar('ERRORES', 'estado', 'estado', T('El estado escrito promete más de lo que se puede entregar. Cambialo.'))
         elif jerarquia[cab['estado']] < jerarquia[estado]:
-            agregar('AVISOS', 'estado', 'estado', 'El estado escrito es más prudente. Revisá si hay otro freno que no vemos.')
+            agregar('AVISOS', 'estado', 'estado', T('El estado escrito es más prudente. Revisá si hay otro freno que no vemos.'))
         if cab['estado'] == 'FRENADA' and any(v.get('cantidad_textos') and not vacio(v.get('valor', '')) for v in campos.values()):
-            agregar('ERRORES', 'estado', 'estado', 'Una publicación frenada no lleva textos para pegar.')
+            agregar('ERRORES', 'estado', 'estado', T('Una publicación frenada no lleva textos para pegar.'))
         for clave in sorted(faltantes):
             if not re.search(r'(?<!\w)' + re.escape(clave) + r'(?!\w)', secciones.get('falta', '')):
-                agregar('AVISOS', 'falta', clave, 'Falta anotarlo en la sección falta.')
+                agregar('AVISOS', 'falta', clave, T('Falta anotarlo en la sección falta.'))
         if cab['forma_de_carga'] == 'importar' and 'para_importar' not in secciones:
-            agregar('AVISOS', 'para_importar', 'para_importar', 'Falta la sección para importar.')
+            agregar('AVISOS', 'para_importar', 'para_importar', T('Falta la sección para importar.'))
         if cab['pagina'] not in [p.strip() for p in datos.get('paginas', '').split(',')]:
-            agregar('AVISOS', 'paginas', 'pagina', 'Esta página no figura entre las elegidas en la ficha.')
+            agregar('AVISOS', 'paginas', 'pagina', T('Esta página no figura entre las elegidas en la ficha.'))
         _, conocidos, _ = cargar_especificacion(args.base)
         for clave, bloque in campos.items():
             if not campo_valido(clave, conocidos) and not campo_propio(clave, pagina['campos']):
-                agregar('AVISOS', 'campo_desconocido', clave, 'Este nombre de campo no está en la lista de esta página. Se miró solo lo que vale para cualquier campo.')
+                agregar('AVISOS', 'campo_desconocido', clave, T('Este nombre de campo no está en la lista de esta página. Se miró solo lo que vale para cualquier campo.'))
             if bloque.get('accion') == 'pegar' and not bloque.get('valor', '').strip():
-                agregar('AVISOS', 'pegar', clave, 'El bloque no tiene texto para copiar.')
+                agregar('AVISOS', 'pegar', clave, T('El bloque no tiene texto para copiar.'))
             elif bloque.get('valor') == 'FALTA' and clave not in faltantes:
-                agregar('AVISOS', 'falta', clave, 'Este campo no obligatorio dice FALTA.')
+                agregar('AVISOS', 'falta', clave, T('Este campo no obligatorio dice FALTA.'))
             if bloque.get('cantidad_textos', 0) > 1:
-                agregar('AVISOS', 'pegar', clave, 'Hay más de un texto para copiar. Se controló solo el primero.')
+                agregar('AVISOS', 'pegar', clave, T('Hay más de un texto para copiar. Se controló solo el primero.'))
             m = re.search(r'(\d+).*?\b(caracteres|palabras|bytes)\b', bloque.get('largo', ''))
             if 'largo' in bloque and not m:
-                agregar('AVISOS', 'largo', clave, 'La línea largo está mal escrita. Corregila.')
+                agregar('AVISOS', 'largo', clave, T('La línea largo está mal escrita. Corregila.'))
             if m and bloque.get('valor'):
                 texto = normalizar_conteo(bloque['valor'])
                 cuenta = {'caracteres': contar_caracteres(texto), 'palabras': sum(any(c.isalnum() for c in p) for p in texto.split()), 'bytes': len(texto.encode('utf-8'))}[m.group(2)]
                 if int(m.group(1)) != cuenta:
-                    agregar('AVISOS', 'largo', clave, 'El largo correcto es {} {}. Corregilo.'.format(cuenta, m.group(2)))
+                    agregar('AVISOS', 'largo', clave, T('El largo correcto es {} {}. Corregilo.').format(cuenta, m.group(2)))
         fotos_ficha, medidas = controlar_fotos(campos, fotos, args, agregar)
         controlar_foto_por_variante(reglas_pagina, cab, validos, campos, hoy, agregar)
         excluidos = {r['campo'] for r in reglas if r['tipo'] == 'lista_de_valores' and r['nivel'] != 'no_publicado' and corresponde(r, cab['pais'], validos, cab) and campos.get(r['campo'], {}).get('valor') in (lista(r['valor']) or [])}
@@ -2258,11 +2777,11 @@ def controlar_publicacion(args, hoy):
 
 class ArgumentosEnCastellano(argparse.ArgumentParser):
     def error(self, mensaje):
-        self.exit(2, 'No se entendieron los argumentos. Ejemplo: python3 controlar.py PUBLICACION.md FICHA.md [--fotos CARPETA] [--hoy 24-dic-2026] [--base CARPETA] [--espera CODIGO]\n')
+        self.exit(2, T('No se entendieron los argumentos. Ejemplo: python3 controlar.py PUBLICACION.md FICHA.md [--fotos CARPETA] [--hoy 24-dic-2026] [--base CARPETA] [--espera CODIGO]\n'))
 
 
 def main():
-    parser = ArgumentosEnCastellano(description='Controlá una publicación o revisá las reglas.')
+    parser = ArgumentosEnCastellano(description=T('Controlá una publicación o revisá las reglas.'))
     parser.add_argument('publicacion', nargs='?')
     parser.add_argument('ficha', nargs='?')
     parser.add_argument('--revisar-reglas', action='store_true')
@@ -2274,13 +2793,13 @@ def main():
     parser.add_argument('--hoy')
     args = parser.parse_args()
     if args.revisar_reglas:
-        if args.publicacion or args.ficha or args.fotos or args.espera or args.estricto: parser.error('argumentos incompatibles')
+        if args.publicacion or args.ficha or args.fotos or args.espera or args.estricto: parser.error(T('argumentos incompatibles'))
     elif not args.publicacion or not args.ficha:
-        parser.error('faltan archivos')
+        parser.error(T('faltan archivos'))
     try:
         hoy = parsear_fecha(args.hoy) if args.hoy else date.today()
     except ValueError as exc:
-        print('Fecha de hoy incorrecta: {}.'.format(exc))
+        print(T('Fecha de hoy incorrecta: {}.').format(exc))
         return 2
     return revisar_reglas(args.base, hoy) if args.revisar_reglas else controlar_publicacion(args, hoy)
 

@@ -1,5 +1,6 @@
 #!/bin/bash
-# Corre todas las pruebas. Uso: bash tools/probar.sh
+# Corre todas las pruebas, una vez en cada idioma, y al final compara los dos (tools/idiomas.py).
+# Uso: bash tools/probar.sh
 # Sale 0 si nada falló y 1 si algo falló. No escribe nada en el repositorio.
 if ! command -v python3 >/dev/null 2>&1; then
     printf '%s\n' 'No se encontró python3.'
@@ -10,7 +11,11 @@ temporal=$(mktemp -d) || exit 1
 trap 'rm -rf -- "$temporal"' EXIT
 trap 'exit 1' HUP INT TERM
 export PYTHONDONTWRITEBYTECODE=1 PYTHONIOENCODING=utf-8 PYTHONUTF8=1
-python3 - "$raiz" "$temporal" <<'PY'
+salida=0
+for idioma in es en; do
+case "$idioma" in es) printf '=== En castellano\n' ;; en) printf '\n=== En inglés\n' ;; esac
+mkdir "$temporal/$idioma"
+python3 - "$raiz" "$temporal/$idioma" "$idioma" <<'PY' || salida=1
 import csv
 import re
 import shutil
@@ -18,8 +23,40 @@ import subprocess
 import sys
 from pathlib import Path
 
-raiz, temporal = map(Path, sys.argv[1:])
-control = raiz / 'skills/publicadabra/control/controlar.py'
+raiz, temporal, idioma = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
+skill, descargas = {'es': (raiz / 'skills/publicadabra', raiz / 'para_tu_ia'),
+                    'en': (raiz / 'skills/publicadabra-en', raiz / 'for_your_ai')}[idioma]
+control = skill / 'control/controlar.py'
+# Lo que estas pruebas buscan en los mensajes del control y en los archivos para la IA, en cada idioma.
+T = {'es': {
+    'por_variante': 'Una foto propia por variante',
+    'link_de_la_foto': 'El link de la foto',
+    'papel': 'papel no figura como material',
+    'estado': 'Estado que corresponde: {}.',
+    'solo_para': 'Vale solo para: {}',
+    'leido': r'(?:Leída|Anotada) el',
+    'rige': 'Rige desde el',
+    'anotadas': 'Son las reglas anotadas para ',
+    'revisadas': r'(?m)^Son .* Se revisaron el (\d+-\w+-\d+).*$',
+    'sin_confirmar': 'Sin confirmar',
+    'de': '{} de {}',
+    'afuera': 'Quedaron afuera',
+    'cuantas': 'Son {}. La última es `{}`',
+}, 'en': {
+    'por_variante': 'A photo of its own per variant',
+    'link_de_la_foto': 'The link to the photo',
+    'papel': "papel isn't listed as a material",
+    'estado': 'Correct status: {}.',
+    'solo_para': 'It applies only to: {}',
+    'leido': r'(?:Read|Noted) on',
+    'rige': 'In force from',
+    'anotadas': 'These are the rules noted for ',
+    'revisadas': r'(?m)^These are .* They were reviewed on (\d+-\w+-\d+).*$',
+    'sin_confirmar': 'Unconfirmed',
+    'de': '{} of {}',
+    'afuera': 'Left out',
+    'cuantas': 'There are {}. The last one is `{}`',
+}}[idioma]
 fallas, omitidas = [], []
 cuentas = {'buenas': 0, 'malas': 0}
 
@@ -37,7 +74,7 @@ def prueba(nombre, args):
         print('{}: anduvo'.format(nombre))
 
 prueba('Reglas bien escritas', ['--revisar-reglas'])
-vencidas = subprocess.run(['python3', str(raiz / 'tools/vencidas.py')],
+vencidas = subprocess.run(['python3', str(raiz / 'tools/vencidas.py'), '--base', str(skill)],
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                           universal_newlines=True)
 if vencidas.returncode:
@@ -49,7 +86,7 @@ else:
 base = temporal / 'base'
 (base / 'paginas').mkdir(parents=True)
 (base / 'temas').mkdir()
-shutil.copytree(str(raiz / 'skills/publicadabra/plantillas'), str(base / 'plantillas'))
+shutil.copytree(str(skill / 'plantillas'), str(base / 'plantillas'))
 cabecera = '| id | campo | tipo | valor | exigencia | pais | alcance | regla | nivel | rotulo | fuente | leido | rige_desde |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n'
 filas = [
     '| ML-01 | titulo | max_caracteres | 60 | obligatoria | todos | todos | Máximo de título | oficial | confirmada_en_la_fuente | [fuente](https://example.com) | 24-dic-2026 | |',
@@ -58,16 +95,16 @@ filas = [
     '| ML-04 | todos_los_textos | palabra_con_prueba | `irrompible` pide papel_otros | obligatoria | todos | todos | Promesa en cualquier texto | oficial | confirmada_en_la_fuente | [fuente](https://example.com) | 24-dic-2026 | |',
     '| ML-05 | titulo | max_caracteres | 5 | obligatoria | todos | categoria: Juguetes | Máximo de una categoría | oficial | confirmada_en_la_fuente | [fuente](https://example.com) | 24-dic-2026 | |',
     '| ML-06 | material | freno | contiene `PLA` | obligatoria | todos | categoria: Belleza | Freno de una categoría | oficial | confirmada_en_la_fuente | [fuente](https://example.com) | 24-dic-2026 | |',
-    '| ML-07 | foto_1 | a_mano | Una foto propia por variante | obligatoria | todos | categoria: Jardín + cuando:tiene_variantes | Una foto por variante | oficial | confirmada_en_la_fuente | [fuente](https://example.com) | 24-dic-2026 | |',
+    '| ML-07 | foto_1 | a_mano | ' + T['por_variante'] + ' | obligatoria | todos | categoria: Jardín + cuando:tiene_variantes | Una foto por variante | oficial | confirmada_en_la_fuente | [fuente](https://example.com) | 24-dic-2026 | |',
     '| ML-08 | codigo_fabricante | max_caracteres | 20 | obligatoria | todos | todos | Máximo del código de fabricante | oficial | confirmada_en_la_fuente | [fuente](https://example.com) | 24-dic-2026 | |',
-    '| ML-09 | foto | a_mano | El link de la foto | obligatoria | todos | cuando:se_importa | Cada foto va con su dirección | oficial | confirmada_en_la_fuente | [fuente](https://example.com) | 24-dic-2026 | |',
+    '| ML-09 | foto | a_mano | ' + T['link_de_la_foto'] + ' | obligatoria | todos | cuando:se_importa | Cada foto va con su dirección | oficial | confirmada_en_la_fuente | [fuente](https://example.com) | 24-dic-2026 | |',
 ]
 (base / 'paginas/mercadolibre.md').write_text('# Página inventada\n\n## 1. Datos\n\n- prefijo: ML\n- paises: argentina\n- canales: no_tiene\n\n' + cabecera + '\n'.join(filas) + '\n', encoding='utf-8')
 (base / 'temas/licencias_3d.md').write_text('# Reglas inventadas\n\n' + cabecera + '| LI-01 | licencia | freno | contiene `NC` salvo permiso_del_autor | obligatoria | todos | cuando:lo_fabrico | Licencia | oficial | confirmada_en_la_fuente | [fuente](https://example.com) | 24-dic-2026 | |\n', encoding='utf-8')
 ficha_txt = (base / 'plantillas/ficha_producto.md').read_text(encoding='utf-8').split('```\n# datos_del_negocio\n', 1)[1].rsplit('\n```', 1)[0]
 ficha_txt = '# datos_del_negocio\n' + ficha_txt
-ficha_txt = ficha_txt.replace('| medidas_detalle | ¿Los 12 cm incluyen el plato? ¿Lo mediste o es un cálculo? | no está en la planilla | FALTA |', '| medidas_detalle | Medido | respuesta | lo_dijo_la_persona |')
-ficha_txt = ficha_txt.replace('| codigo_de_barras | no_tiene | respuesta del (fecha de hoy) | lo_dijo_la_persona |', '| codigo_de_barras | 2001234567893 | respuesta | lo_dijo_la_persona |')
+ficha_txt = re.sub(r'(?m)^\| medidas_detalle \|.*$', '| medidas_detalle | Medido | respuesta | lo_dijo_la_persona |', ficha_txt)
+ficha_txt = re.sub(r'(?m)^\| codigo_de_barras \| no_tiene \|.*$', '| codigo_de_barras | 2001234567893 | respuesta | lo_dijo_la_persona |', ficha_txt)
 pub_txt = (base / 'plantillas/publicacion.md').read_text(encoding='utf-8').split('````\n# publicacion ', 1)[1].split('\n````', 1)[0]
 pub_txt = '# publicacion ' + pub_txt
 pub_txt = pub_txt.replace('| estado | FALTA_UN_DATO_TUYO |', '| estado | LISTA_PARA_PEGAR |').replace('- valor: no_tiene\n\n### variantes', '- valor: 2001234567893\n\n### variantes')
@@ -172,7 +209,7 @@ for nombre, motivo, cambios in casos:
 
 # Los avisos no rechazan nada: se mira si el control los dice. Cada caso: nombre, texto, si tiene que estar y los cambios.
 ajeno = '[dato_fuera_de_la_ficha] codigo_fabricante:'
-papel = 'papel no figura como material'
+papel = T['papel']
 def con_texto(texto):
     return [con_campo('descripcion_corta', texto)]
 avisos = [
@@ -266,7 +303,8 @@ for nombre, motivo, publicacion, cambios in de_verdad:
         prueba(nombre, args + (['--espera', motivo] if motivo else []))
 remera = ficha_dice('nombre', 'Remera lisa')
 en_direccion = '[dato_fuera_de_la_ficha] url_corta:'
-falta_un_dato = 'Estado que corresponde: FALTA_UN_DATO_TUYO.'
+falta_un_dato = T['estado'].format('FALTA_UN_DATO_TUYO')
+para_hecho_a_mano = T['solo_para'].format('Hecho a Mano')
 de_verdad = [
     ('Google: soporte, el estado que corresponde', falta_un_dato, True, soporte.format('google'), [sin_link('soporte_01.jpg')]),
     ('Google: llavero, el estado que corresponde', falta_un_dato, True, llavero.format('google'), [sin_link('llavero_01.jpg')]),
@@ -285,8 +323,8 @@ de_verdad = [
     ('Talle: avisa si lo dice para qué sirve', '[GG-87] talle:', True, llavero.format('google'), [ficha_dice('para_que_sirve', 'Ropa para entrenar')]),
     ('Talle: avisa si lo dice la categoría', '[GG-87] talle:', True, llavero.format('google'), [ficha_dice('categoria', 'Hombre > Remeras')]),
     ('Hecho a Mano: con un sí, muestra sus reglas', '[AM-103]', True, a_mano_o_no, [hecho_a_mano('si')]),
-    ('Hecho a Mano: con un sí, no las pone en duda', 'Vale solo para: Hecho a Mano', False, a_mano_o_no, [hecho_a_mano('si')]),
-    ('Hecho a Mano: sin respuesta, dice para quién valen', 'Vale solo para: Hecho a Mano', True, a_mano_o_no, []),
+    ('Hecho a Mano: con un sí, no las pone en duda', para_hecho_a_mano, False, a_mano_o_no, [hecho_a_mano('si')]),
+    ('Hecho a Mano: sin respuesta, dice para quién valen', para_hecho_a_mano, True, a_mano_o_no, []),
     ('Hecho a Mano: sin respuesta, avisa por el tope', '[AM-25] vineta_1:', True, a_mano_o_no, [vineta_larga]),
     ('Hecho a Mano: con un no, no las muestra', '[AM-103]', False, a_mano_o_no, [hecho_a_mano('no')]),
     ('Hecho a Mano: en reventa, no las muestra', '[AM-103]', False, a_mano_o_no, [hecho_a_mano('si'), ficha_dice('fabricado_o_reventa', 'lo_revendo')]),
@@ -343,7 +381,7 @@ def controlar_planillas(pagina):
                 no_se_sacan = ['Title', 'URL handle', 'Status'] + (['Option1 name', 'Option1 value'] if con_opciones else [])
         elif pagina == 'shopify':
             # Una tienda que todavía no exportó nada: van las que nombra shopify.md, punto 4.
-            texto = (raiz / 'skills/publicadabra/paginas/shopify.md').read_text(encoding='utf-8')
+            texto = (skill / 'paginas/shopify.md').read_text(encoding='utf-8')
             original = no_se_sacan = next(csv.reader([buscar(r'(?m)^Title,URL handle,.*$', texto)]))
         else:
             fallas.append(nombre)
@@ -420,7 +458,7 @@ def comparar_mala(salida, codigo, datos, marcas):
         return pedida[:-1] == vista[:-1] and pedida[-1] in (vista[-1], vista[-1].split(' ')[0])
     faltan = [x for x in marcas['tiene_que_marcar'] if not any(coincide(x, v) for v in vistas)]
     esperado = datos['resultado_esperado']
-    if esperado in ('FRENADA', 'FALTA_UN_DATO_TUYO') and 'Estado que corresponde: {}.'.format(esperado) not in salida:
+    if esperado in ('FRENADA', 'FALTA_UN_DATO_TUYO') and T['estado'].format(esperado) not in salida:
         raise ValueError('El estado tenía que ser {}.\n{}'.format(esperado, salida.rstrip()))
     if faltan:
         raise ValueError('No marcó: {}.\n{}'.format('; '.join(' '.join(x) for x in sorted(faltan)), salida.rstrip()))
@@ -450,7 +488,7 @@ def ejemplos(clase, carpeta):
             texto = archivo.read_text(encoding='utf-8-sig')
             titulo = re.search(r'^# publicacion (\S+)', texto, re.M)
             if not titulo:
-                if archivo.name not in ('ficha.md', 'esperado.md', 'LEEME.md'):
+                if archivo.name not in ('ficha.md', 'esperado.md', 'LEEME.md', 'LEEME.en.md'):
                     print('{}: se salteó, no es una publicación'.format(relativo))
                 continue
             encontrados += 1
@@ -483,7 +521,7 @@ def ejemplos(clase, carpeta):
                 continue
             if resultado.returncode:
                 raise ValueError(resultado.stdout.rstrip())
-            if falta_la_portada and 'Estado que corresponde: FALTA_UN_DATO_TUYO.' not in resultado.stdout:
+            if falta_la_portada and falta_un_dato not in resultado.stdout:
                 raise ValueError('Tenía que quedar en FALTA_UN_DATO_TUYO, por la foto principal.\n' + resultado.stdout.rstrip())
             print('{}: anduvo'.format(relativo))
         except (OSError, UnicodeError, ValueError) as exc:
@@ -497,17 +535,17 @@ def ejemplos(clase, carpeta):
 ejemplos('buenas', raiz / 'ejemplos/salidas')
 ejemplos('malas', raiz / 'ejemplos/malas')
 
-# Las descargas livianas (para_tu_ia/liviano_*.md) repiten la tabla de su página sin algunas columnas:
+# Las descargas livianas (para_tu_ia/ y for_your_ai/, liviano_*.md) repiten la tabla de su página sin algunas columnas:
 # acá se mira que no falte ni sobre una regla y que lo que quedó diga lo mismo que la tabla original.
 TOPE_LIVIANO, META_LIVIANO = 60000, 45000   # bytes
 TOPE_ES_FALLA = False   # Con la guía corta puesta, va True: pasarse del tope pasa a ser una falla.
 sys.path.insert(0, str(control.parent))
 import controlar
-LEIDO = re.compile(r'\. (?:Leída|Anotada) el (\S+)$')
-RIGE = re.compile(r'\. Rige desde el (\S+)$')
+LEIDO = re.compile(r'\. ' + T['leido'] + r' (\S+)$')
+RIGE = re.compile(r'\. ' + T['rige'] + r' (\S+)$')
 
 def reglas_originales(pagina):
-    texto = (raiz / 'skills/publicadabra/paginas' / (pagina + '.md')).read_text(encoding='utf-8')
+    texto = (skill / 'paginas' / (pagina + '.md')).read_text(encoding='utf-8')
     paises = re.search(r'(?m)^- paises: *(.+)$', texto).group(1).replace(' ', '').split(',')
     reglas = [dict(zip(cabecera, valores)) for _, cabecera, filas in controlar.tablas(texto)
               if cabecera == controlar.COLUMNAS for _, valores in filas]
@@ -533,15 +571,15 @@ def mirar_liviano(texto, reglas, afuera):
         return 'no son las reglas de la página: faltan {}, sobran {}'.format(
             ', '.join(x for x in pedidas if x not in puestas) or 'ninguna',
             ', '.join(x for x in puestas if x not in pedidas) or 'ninguna (o están en otro orden, o repetidas)')
-    if 'pais' not in cabecera and len({x['pais'] for x in reglas}) > 1 and 'Son las reglas anotadas para ' not in texto:
+    if 'pais' not in cabecera and len({x['pais'] for x in reglas}) > 1 and T['anotadas'] not in texto:
         return 'no dice en qué país vale cada regla'
-    general = re.search(r'(?m)^Son .* Se revisaron el (\d+-\w+-\d+).*$', texto)
+    general = re.search(T['revisadas'], texto)
     if not general:
         return 'no dice cuándo se revisaron las reglas'
     # Los dos avisos de arriba de la tabla: con el número justo, y solo cuando hay algo que avisar.
-    for aviso, cuantas in (('Sin confirmar', sum(x['nivel'] == 'sin_confirmar' for x in reglas)),
-                           ('Quedaron afuera', sum(x['nivel'] == 'oficial' for x in afuera))):
-        justo = '{} de {}'.format(cuantas, len(reglas)) if aviso == 'Sin confirmar' else str(cuantas)
+    for aviso, cuantas in ((T['sin_confirmar'], sum(x['nivel'] == 'sin_confirmar' for x in reglas)),
+                           (T['afuera'], sum(x['nivel'] == 'oficial' for x in afuera))):
+        justo = T['de'].format(cuantas, len(reglas)) if aviso == T['sin_confirmar'] else str(cuantas)
         if re.findall(r'\*\*' + aviso + r': ([^*]*)\.\*\*', general.group(0)) != ([justo] if cuantas else []):
             return 'el aviso «{}» no dice {}'.format(aviso, justo)
     fuentes = dict(re.findall(r'(?m)^- (F\d+): (.+)$', texto))
@@ -561,8 +599,8 @@ def mirar_liviano(texto, reglas, afuera):
     return ''
 
 def controlar_livianos():
-    carpeta, esperados = raiz / 'para_tu_ia', []
-    for pagina in sorted(p.stem for p in (raiz / 'skills/publicadabra/paginas').glob('*.md')):
+    carpeta, esperados = descargas, []
+    for pagina in sorted(p.stem for p in (skill / 'paginas').glob('*.md')):
         paises, reglas = reglas_originales(pagina)
         por_pais = [(x, carpeta / 'liviano_{}_{}.md'.format(pagina, x)) for x in paises]
         # Va uno por página o uno por cada país de esa página. Lo decide build.sh.
@@ -605,7 +643,7 @@ def controlar_livianos():
                    ('con una regla repetida', texto.replace(fila, fila * 2, 1))]
         tocadas += [('con otro dato en ' + c, texto.replace(fila, otra(columnas.index(c) + 1, ' otro '), 1))
                     for c in ('id', 'valor', 'exigencia', 'regla', 'nivel')]
-        for aviso in re.findall(r'\*\*(?:Sin confirmar|Quedaron afuera): [^*]*\.\*\*', texto):
+        for aviso in re.findall(r'\*\*(?:' + T['sin_confirmar'] + '|' + T['afuera'] + r'): [^*]*\.\*\*', texto):
             tocadas += [('sin el aviso ' + aviso, texto.replace(aviso, '')),
                         ('con otro número en ' + aviso, texto.replace(aviso, aviso.replace(': ', ': 9')))]
         sin_notar = [detalle for detalle, copia in tocadas if not mirar_liviano(copia, reglas, afuera)]
@@ -618,8 +656,8 @@ controlar_livianos()
 
 # Las demás descargas llevan cada página con la misma tabla compacta, más el link de cada regla.
 def controlar_descargas():
-    paginas = sorted(p.stem for p in (raiz / 'skills/publicadabra/paginas').glob('*.md'))
-    for archivo in sorted((raiz / 'para_tu_ia').glob('*.md')):
+    paginas = sorted(p.stem for p in (skill / 'paginas').glob('*.md'))
+    for archivo in sorted(descargas.glob('*.md')):
         if archivo.name.startswith('liviano_'):
             continue
         texto, malas, cuantas = archivo.read_text(encoding='utf-8'), [], 0
@@ -635,7 +673,7 @@ def controlar_descargas():
             van = [r for r in reglas if not pais or r['pais'] == 'todos' or pais in r['pais'].replace(' ', '').split(',')]
             parte, afuera = partes[0] + '\n=== FIN ===\n', [r for r in reglas if r not in van]
             motivo = mirar_liviano(parte, van, afuera)
-            if not motivo and 'Son {}. La última es `{}`'.format(len(van), van[-1]['id']) not in parte:
+            if not motivo and T['cuantas'].format(len(van), van[-1]['id']) not in parte:
                 motivo = 'no dice bien cuántas reglas son o cuál es la última'
             # Con un link cambiado o una regla de menos tiene que saltar.
             fila = re.search(r'(?m)^\| {} \|.*\n'.format(re.escape(van[0]['id'])), parte)
@@ -658,3 +696,8 @@ if omitidas:
 else:
     print('TODO BIEN. Publicaciones probadas: {}.'.format(conteo))
 PY
+done
+printf '\n=== Los dos idiomas\n'
+python3 "$raiz/tools/idiomas.py" || salida=1
+[ "$salida" = 0 ] || printf '\nALGO FALLÓ. Arriba dice qué, en su idioma.\n'
+exit "$salida"

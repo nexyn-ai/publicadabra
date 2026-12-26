@@ -1,10 +1,14 @@
 # Pruebas
 
+**Castellano** · [English](pruebas.en.md)
+
 Qué se probó, qué pasó y qué no. Las fallas también van acá.
 
 **Al 26-dic-2026.** Las pruebas con una IA se hicieron con Codex, un programa de OpenAI para la terminal. Hay además una con un modelo de Gemini, llamado desde un programa. **No se probó en las apps** de ChatGPT, Claude ni Gemini, que es donde lo va a usar la mayoría.
 
 **Las instrucciones cambiaron después de todas estas pruebas.** Lo que se cambió está en [Cambios sin probar](#cambios-sin-probar). Ninguna prueba con una IA se repitió con el texto de hoy: los resultados de abajo son de versiones anteriores. El control automático sí se corrió con el texto de hoy.
+
+**La versión en inglés no se probó con ninguna IA.** Pasa el control automático y las pruebas del repositorio.
 
 | Prueba | Resultado |
 |---|---|

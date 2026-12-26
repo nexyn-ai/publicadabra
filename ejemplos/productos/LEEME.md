@@ -1,5 +1,7 @@
 # Los seis productos de ejemplo
 
+**Castellano** · [English](LEEME.en.md)
+
 > EJEMPLOS INVENTADOS. Las personas, los negocios, los productos, los precios, los papeles y los códigos no existen. Se hicieron para probar Publicadabra. No los uses en una publicación de verdad.
 
 Cada ejemplo hace de cuenta que una persona llega con un producto. Trae poco, como en la vida real, y esconde una trampa: un dato que falta, que se contradice o que impide vender.

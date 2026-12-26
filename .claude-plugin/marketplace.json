@@ -1,12 +1,12 @@
 {
   "name": "publicadabra",
   "owner": {"name": "Publicadabra"},
-  "description": "Publicaciones de productos para quien vende online en Latinoamérica.",
+  "description": "Publicaciones de productos para quien vende online en Latinoamérica. Product listings for people who sell online in Latin America.",
   "plugins": [
     {
       "name": "publicadabra",
       "source": "./",
-      "description": "Arma las publicaciones de tus productos para cada página donde vendes en Latinoamérica."
+      "description": "Arma las publicaciones de tus productos para cada página donde vendes en Latinoamérica. In English, with the publicadabra-en skill: it talks to you in English and writes the listings in Spanish."
     }
   ]
 }

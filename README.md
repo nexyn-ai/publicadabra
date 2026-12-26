@@ -1,5 +1,7 @@
 # Publicadabra
 
+**Castellano** · [English](README.en.md)
+
 Le das estas instrucciones a tu IA (ChatGPT, Claude, Gemini, Grok u otra) y ella te arma la publicación de cada producto para cada página donde vendes: título, descripción, datos y qué fotos tomar. Tú revisas, copias, pegas y publicas.
 
 Es gratis y no hace falta saber programar. Sirve si fabricas lo que vendes, por ejemplo con una impresora 3D, y también si revendes.
@@ -103,6 +105,8 @@ Lo que se agregó salió de lo que contestó la persona, menos la garantía. Ofr
 1. Abre el archivo que ya viene armado para el país de la persona y síguelo desde el paso 1: [Argentina](para_tu_ia/argentina.md), [México](para_tu_ia/mexico.md) u [otro país](para_tu_ia/completo.md). Si es muy largo, usa el de su página de venta, en la lista de abajo.
 2. Si trabajas con una copia del repositorio, o puedes abrir muchos archivos, empieza por [`skills/publicadabra/SKILL.md`](skills/publicadabra/SKILL.md).
 3. Si no pudiste abrir ninguno, dilo y pídele a la persona que descargue uno y lo adjunte, como explica la forma 2. No sigas de memoria.
+
+Si la persona te escribe en inglés, usa la [versión en inglés](README.en.md#if-youre-an-ai-start-here).
 
 ## En qué páginas sirve
 

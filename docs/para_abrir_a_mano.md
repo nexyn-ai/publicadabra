@@ -1,5 +1,7 @@
 # Páginas para abrir a mano
 
+> **In English:** this list is still only in Spanish. It has the official pages a program can't read, with what to check on each one. You can help by opening one page in your browser and telling us in Issues, in English or Spanish, whether it still says what's in the "Valor de hoy" (today's value) column.
+
 Hay páginas oficiales que un programa no puede leer: rechazan la visita o llegan sin texto. Hay que abrirlas en un navegador y comparar lo que dicen con lo que tenemos anotado. Acá están todas las que tienen una regla para volver a comprobar. Más abajo está [en qué orden conviene abrirlas](#en-qué-orden-conviene-abrirlas).
 
 **Puedes ayudar con una sola página, y no hace falta saber programar.** Abres el link, contestas las preguntas y nos mandas la respuesta.

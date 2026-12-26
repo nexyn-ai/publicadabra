@@ -1,5 +1,7 @@
 # Actualización de cada mes
 
+> **In English:** this guide is still only in Spanish. It's for whoever maintains the rules. You don't need it to use Publicadabra.
+
 Las páginas de venta cambian sus reglas sin avisar. Una vez por mes se vuelve a abrir cada fuente, se compara con lo que dice este repositorio y se corrige lo que cambió. Esta guía la puede seguir una IA o una persona, sin saber nada más del proyecto.
 
 - **Cuándo:** el último viernes de cada mes. La primera es el 29-ene-2027.
@@ -18,6 +20,7 @@ Leé [`formato_de_reglas.md`](../skills/publicadabra/plantillas/formato_de_regla
 | Páginas que un programa no puede leer | `docs/para_abrir_a_mano.md` |
 | Historia de los cambios y número de versión | `CHANGELOG.md` y `VERSION` |
 | Archivos ya armados para cada país | `para_tu_ia/`. Los arma un programa: no se editan a mano |
+| Lo mismo, en inglés | `skills/publicadabra-en/` y `for_your_ai/`. Se cambia al final, en el paso 7 |
 
 **Lo que no se hace nunca**
 
@@ -151,8 +154,8 @@ Mirá los avisos abiertos en GitHub, en la pestaña Issues.
 ## Paso 7. Anotar qué cambió
 
 1. En `VERSION`, subí en uno el último número: `1.0.3` pasa a `1.0.4`. Se sube todos los meses, aunque no haya cambios.
-2. En `README.md`, poné la fecha de esta actualización y la última en que se releyeron las reglas.
-3. En `CHANGELOG.md`, agregá arriba de todo una entrada con una línea por cada cambio: página, campo, antes, ahora, link, fecha y nivel.
+2. En `README.md` y en `README.en.md`, poné la fecha de esta actualización y la última en que se releyeron las reglas.
+3. En `CHANGELOG.md`, agregá arriba de todo una entrada con una línea por cada cambio: página, campo, antes, ahora, link, fecha y nivel. Debajo de cada línea va la misma en inglés, que empieza con `EN:`.
 
 EJEMPLO INVENTADO, para mostrar la forma:
 
@@ -160,13 +163,18 @@ EJEMPLO INVENTADO, para mostrar la forma:
 ## 1.0.4 (29-ene-2027): actualización mensual
 
 - Tienda Ejemplo · titulo_seo · antes 80, ahora 75 · [Ayuda de títulos](https://example.com/titulos) · 29-ene-2027 · oficial
+  - EN: Tienda Ejemplo · titulo_seo · before 80, now 75 · [Ayuda de títulos](https://example.com/titulos) · 29-ene-2027 · oficial
 - Tienda Ejemplo · foto · antes 10 fotos, ahora sin dato en la página · [Ayuda de fotos](https://example.com/fotos) · 29-ene-2027 · sin_confirmar
+  - EN: Tienda Ejemplo · foto · before 10 photos, now not on the page · [Ayuda de fotos](https://example.com/fotos) · 29-ene-2027 · sin_confirmar
 - No se pudieron leer: Ayuda de envíos. Sus reglas conservan la fecha del 24-dic-2026.
+  - EN: Could not be read: Ayuda de envíos. Its rules keep the date 24-dic-2026.
 ```
 
 Si no cambió nada, también se escribe: `Sin cambios: se releyeron 40 páginas y dicen lo mismo.`
 
-**Si hay una versión en inglés del mismo archivo,** hacé ahí el mismo cambio. El `id`, las claves, el valor y las fechas son iguales en los dos idiomas. Se traduce solo el texto libre, como la columna `regla`.
+**Pasá los cambios al inglés.** Cada archivo de `skills/publicadabra/` tiene el suyo, con el mismo nombre, en `skills/publicadabra-en/`: hacé ahí el mismo cambio, solo en las filas que tocaste. El `id`, las claves, el valor, los links y las fechas son iguales en los dos idiomas. Se traduce solo el texto libre, como la columna `regla` y la frase de `valor` en las de tipo `a_mano`. La excepción es `control/controlar.py`: se cambia el de `skills/publicadabra/`, con sus mensajes en los dos idiomas, y `build.sh` arma el otro.
+
+`probar.sh` frena si una regla quedó distinta en los dos idiomas. No ve si una frase cambió de sentido sin cambiar un número: eso se lee.
 
 ## Paso 8. Probar y subir
 
@@ -182,8 +190,8 @@ La lista privada tiene las palabras que no pueden aparecer en público. La guard
 
 | Programa | Qué hace |
 |---|---|
-| `build.sh` | Arma de nuevo los archivos de `para_tu_ia/` con las reglas corregidas |
-| `probar.sh` | Comprueba que cada regla esté bien escrita, que las publicaciones de ejemplo pasen el control y que las malas a propósito sean rechazadas |
+| `build.sh` | Arma de nuevo los archivos de `para_tu_ia/` y `for_your_ai/` con las reglas corregidas |
+| `probar.sh` | Comprueba que cada regla esté bien escrita, que las publicaciones de ejemplo pasen el control y que las malas a propósito sean rechazadas. Lo hace en los dos idiomas y mira que coincidan |
 | `check_public.sh` | Control de privacidad: busca datos que no pueden estar en un lugar público |
 
 **Si los tres terminan bien,** subí los cambios. No hace falta preguntar, aunque haya cambiado una regla.
@@ -210,5 +218,6 @@ La lista privada tiene las palabras que no pueden aparecer en público. La guard
 - [ ] Las páginas que no se pudieron leer están en `para_abrir_a_mano.md` y conservan su fecha.
 - [ ] Los valores de `para_abrir_a_mano.md` coinciden con los de `paginas/` y `temas/`.
 - [ ] Cada regla sin confirmar figura en `para_abrir_a_mano.md`, el comando del paso 5 no nombra ninguna que falte, y "La cuenta" y los turnos son los reales.
-- [ ] `VERSION`, `CHANGELOG.md` y `README.md` muestran esta actualización.
+- [ ] Cada cambio está también en `skills/publicadabra-en/`.
+- [ ] `VERSION`, `CHANGELOG.md`, `README.md` y `README.en.md` muestran esta actualización.
 - [ ] Los tres programas terminaron bien, o se avisó cuál falló.

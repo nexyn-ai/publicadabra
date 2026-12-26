@@ -1,5 +1,7 @@
 # Las doce publicaciones malas
 
+**Castellano** · [English](LEEME.en.md)
+
 > **NO PUBLIQUES NINGUNA.** Son ejemplos inventados y están mal a propósito. Las personas, los negocios, los productos, los precios y los códigos no existen.
 
 Sirven para probar a Publicadabra. Cada una dice `LISTA_PARA_PEGAR` y no lo está: el control tiene que rechazar las doce, cada una por su motivo. Si deja pasar una, el que está mal es el control.

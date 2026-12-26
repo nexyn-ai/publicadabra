@@ -2,8 +2,8 @@
   "name": "publicadabra",
   "displayName": "Publicadabra",
   "version": "1.0.0",
-  "description": "Arma las publicaciones de tus productos para cada página donde vendes en Latinoamérica: Mercado Libre, Tiendanube, Shopify, WooCommerce, Google, WhatsApp Business, Facebook Marketplace y Amazon México. Pregunta lo que falta y revisa los límites de cada página.",
+  "description": "Arma las publicaciones de tus productos para cada página donde vendes en Latinoamérica: Mercado Libre, Tiendanube, Shopify, WooCommerce, Google, WhatsApp Business, Facebook Marketplace y Amazon México. Pregunta lo que falta y revisa los límites de cada página. Trae dos skills: publicadabra, en castellano, y publicadabra-en, que te habla en inglés y escribe las publicaciones en castellano. In English: use publicadabra-en.",
   "author": {"name": "Publicadabra"},
   "license": "CC-BY-4.0",
-  "keywords": ["vender-online", "publicaciones", "latinoamerica", "impresion-3d", "mercado-libre", "tiendanube"]
+  "keywords": ["vender-online", "publicaciones", "latinoamerica", "impresion-3d", "mercado-libre", "tiendanube", "product-listings", "latin-america"]
 }
